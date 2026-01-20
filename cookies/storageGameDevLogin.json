@@ -1,0 +1,37 @@
+{
+  "cookies": [
+    {
+      "name": "ajs_anonymous_id",
+      "value": "13d4dad9-013e-4151-bb6d-2d88c247d4e4",
+      "domain": ".lysto.io",
+      "path": "/",
+      "expires": 1798094521,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://ptweb.lysto.io",
+      "localStorage": [
+        {
+          "name": "referrer",
+          "value": "https://ptweb.lysto.io/"
+        },
+        {
+          "name": "ajs_anonymous_id",
+          "value": "\"13d4dad9-013e-4151-bb6d-2d88c247d4e4\""
+        },
+        {
+          "name": "ajs_user_id",
+          "value": "null"
+        },
+        {
+          "name": "persist:root",
+          "value": "{\"auth\":\"{}\",\"user\":\"{}\",\"notification\":\"{\\\"msg\\\":null,\\\"type\\\":null}\",\"manualUpload\":\"{\\\"csvFile\\\":null,\\\"newPlayersAdded\\\":[],\\\"showNewAddedPlayersInPlaytesterList\\\":true}\",\"notifications\":\"{\\\"data\\\":[],\\\"status\\\":\\\"idle\\\",\\\"error\\\":null,\\\"isNotification\\\":false,\\\"notificationDataFromSocket\\\":null,\\\"page\\\":1,\\\"limit\\\":10,\\\"hasMore\\\":true}\",\"nudge\":\"{\\\"assignPlaytestersByopNudge\\\":true,\\\"addPlayersByopNudge\\\":true}\",\"adminMenuCollapse\":\"{\\\"collapse\\\":false}\",\"dialogs\":\"{\\\"showSampleDashboard\\\":false,\\\"showGamerTagDialog\\\":false,\\\"showCompanyCompletionTooltip\\\":false,\\\"showDummyRequestTooltip\\\":false,\\\"selectedLanguageForSummary\\\":\\\"en\\\",\\\"selectedLanguageForResponseSummary\\\":\\\"en\\\"}\",\"list\":\"{\\\"playtestListForGameDev\\\":{},\\\"playtestListForSuperAdmin\\\":{},\\\"playtestersListForSuperAdmin\\\":[],\\\"mockPlaytestListForSuperAdmin\\\":null,\\\"playtestersListForRequest\\\":[]}\",\"Lizzy\":\"{\\\"showChatBoxMain\\\":false,\\\"chatInitiated\\\":false,\\\"loading\\\":false,\\\"myQuestion\\\":\\\"\\\",\\\"questionId\\\":null,\\\"sessionId\\\":null,\\\"suggestedQuestions\\\":\\\"\\\",\\\"lastQuestionTime\\\":0}\",\"mockPlaytestDetails\":\"{\\\"requestData\\\":{},\\\"playtesterResponsePairs\\\":[],\\\"companyData\\\":{},\\\"requestPageData\\\":{},\\\"gameData\\\":{}}\",\"userResearch\":\"{\\\"data\\\":null,\\\"status\\\":\\\"idle\\\",\\\"error\\\":null}\",\"creditLedgerReducer\":\"{\\\"companiesWallet\\\":[],\\\"companyWalletById\\\":null,\\\"status\\\":\\\"idle\\\",\\\"error\\\":null}\",\"pricingReducer\":\"{\\\"playtest\\\":1,\\\"playtest_advance\\\":1.5,\\\"playtest_survey\\\":1,\\\"playtest_survey_advance\\\":1.5,\\\"survey\\\":0.1,\\\"survey_advance\\\":0.2,\\\"concept_test\\\":1,\\\"concept_test_advance\\\":1.5,\\\"concept_survey\\\":1,\\\"concept_survey_advance\\\":1.5,\\\"byop\\\":0.2,\\\"setup_fee\\\":0,\\\"playtest_with_no_audio\\\":0.25,\\\"playtest_with_no_audio_advance\\\":0.35,\\\"byop_with_no_audio\\\":0.1}\",\"requestHistoryReducer\":\"{\\\"data\\\":[],\\\"loading\\\":false,\\\"error\\\":null}\",\"myWalletReducer\":\"{\\\"own_wallet_balance\\\":\\\"\\\",\\\"total_available_balance\\\":\\\"\\\",\\\"shared_wallets\\\":[],\\\"own_wallet\\\":{\\\"id\\\":0,\\\"total_allotted_amount\\\":\\\"\\\",\\\"balance\\\":\\\"\\\",\\\"created_at\\\":\\\"\\\",\\\"updated_at\\\":\\\"\\\",\\\"user_id\\\":0,\\\"is_shared\\\":false,\\\"user_email\\\":\\\"\\\",\\\"user_username\\\":null,\\\"user_color_code\\\":\\\"\\\"}}\",\"recentTransferReducer\":\"{\\\"transfers\\\":[]}\",\"inviteLink\":\"{\\\"isProcessing\\\":false}\",\"allGamesSlice\":\"{\\\"allGames\\\":[]}\",\"_persist\":\"{\\\"version\\\":-1,\\\"rehydrated\\\":true}\"}"
+        }
+      ]
+    }
+  ]
+}

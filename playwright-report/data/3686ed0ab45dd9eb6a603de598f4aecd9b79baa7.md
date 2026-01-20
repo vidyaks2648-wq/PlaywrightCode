@@ -1,0 +1,274 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e7]:
+    - generic:
+      - generic "Side navigation":
+        - generic [ref=e8]:
+          - generic "Toggle navigation" [ref=e10] [cursor=pointer]:
+            - img "Lysto Logo" [ref=e11]
+          - separator [ref=e12]
+          - navigation
+          - generic [ref=e14]:
+            - generic [ref=e15]:
+              - button "workspaces" [ref=e17] [cursor=pointer]:
+                - generic [ref=e18]: workspaces
+              - button "sports_esports" [ref=e20] [cursor=pointer]:
+                - generic [ref=e21]: sports_esports
+              - button "wallet" [ref=e23] [cursor=pointer]:
+                - img "wallet" [ref=e24]
+            - generic [ref=e26]:
+              - button "notifications" [ref=e27] [cursor=pointer]:
+                - generic [ref=e28]: notifications
+              - button "help" [ref=e29] [cursor=pointer]:
+                - generic [ref=e30]: help
+              - button "K" [ref=e31] [cursor=pointer]:
+                - generic [ref=e33]: K
+    - main [ref=e34]:
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - generic [ref=e37]:
+            - generic [ref=e38] [cursor=pointer]: close
+            - paragraph [ref=e39]: Create Single Session Playtest
+          - generic [ref=e44] [cursor=pointer]:
+            - img "credit" [ref=e45]
+            - paragraph [ref=e46]: "980"
+            - generic [ref=e48]: add_2
+        - generic [ref=e50]:
+          - generic [ref=e52]:
+            - generic [ref=e53]:
+              - tab "Project Details" [selected] [ref=e55] [cursor=pointer]:
+                - generic [ref=e59]: Project Details
+              - tab "Playtest Setup" [selected] [ref=e61] [cursor=pointer]:
+                - generic [ref=e66]: Playtest Setup
+              - tab "Players" [selected] [ref=e68] [cursor=pointer]:
+                - generic [ref=e72]: Players
+            - generic [ref=e73] [cursor=pointer]: Need to know more?
+          - generic [ref=e74]:
+            - generic [ref=e76]:
+              - generic [ref=e78]:
+                - generic [ref=e80]:
+                  - generic [ref=e81]: Select your Player Recruitment Method
+                  - generic [ref=e82]:
+                    - generic "Choose between Lysto's panel or your own recruited playtesters" [ref=e83] [cursor=pointer]: info
+                    - generic: Choose between Lysto's panel or your own recruited playtesters
+                - generic [ref=e84]:
+                  - generic [ref=e88]:
+                    - img "lysto" [ref=e90]
+                    - generic [ref=e91]:
+                      - generic [ref=e92]:
+                        - generic [ref=e93]: Lysto Panel
+                        - generic [ref=e95]:
+                          - generic [ref=e96]: thumb_up
+                          - generic [ref=e97]: Recommended
+                      - generic [ref=e99]:
+                        - generic [ref=e100]: Our Curated Player Community
+                        - generic [ref=e101]:
+                          - generic [ref=e103]: kid_star
+                          - generic [ref=e104]: Quality-tested player profiles, ready for quick recruitment
+                        - generic [ref=e105]:
+                          - generic [ref=e107]: globe
+                          - generic [ref=e108]: Global player base with diverse insights and reliable feedback
+                  - generic [ref=e112]:
+                    - generic [ref=e114]: groups
+                    - generic [ref=e115]:
+                      - generic [ref=e117]: Bring Your Own Players
+                      - generic [ref=e119]: Use your own community or manage player recruitment independently.
+                      - generic [ref=e120]: "Note: Some analytics and support features are not available in this mode."
+              - generic [ref=e122]:
+                - generic [ref=e125]:
+                  - generic [ref=e128]:
+                    - generic [ref=e129]: No. of Playtesters
+                    - generic [ref=e130]: "*"
+                    - generic [ref=e131]:
+                      - generic "Select how many players you want to recruit for this playtest." [ref=e132] [cursor=pointer]: info
+                      - generic: Select how many players you want to recruit for this playtest.
+                  - generic [ref=e134]:
+                    - spinbutton "No. of Playtesters" [ref=e135]: "3"
+                    - generic [ref=e136]:
+                      - button "Decrease value" [ref=e137] [cursor=pointer]:
+                        - generic [ref=e138]: remove
+                      - separator [ref=e139]
+                      - button "Increase value" [ref=e140] [cursor=pointer]:
+                        - generic [ref=e141]: add
+                - generic [ref=e144]:
+                  - generic [ref=e145]:
+                    - generic [ref=e147]:
+                      - generic [ref=e148]: Age Range
+                      - generic [ref=e149]: "*"
+                      - generic [ref=e150]:
+                        - generic "Define the age range for eligible players." [ref=e151] [cursor=pointer]: info
+                        - generic: Define the age range for eligible players.
+                    - generic [ref=e152]: 25 - 45
+                  - generic [ref=e154] [cursor=pointer]:
+                    - generic [ref=e157]:
+                      - slider "Age Range" [ref=e158]: "25"
+                      - generic [ref=e160]: "25"
+                    - generic [ref=e161]:
+                      - slider "Age Range" [ref=e162]: "45"
+                      - generic [ref=e164]: "45"
+              - generic [ref=e166]:
+                - generic [ref=e169]:
+                  - generic [ref=e171]:
+                    - generic [ref=e172]: Region
+                    - generic [ref=e173]: "*"
+                    - generic [ref=e174]:
+                      - generic "Choose the region or country for recruitment." [ref=e175] [cursor=pointer]: info
+                      - generic: Choose the region or country for recruitment.
+                  - generic [ref=e176]:
+                    - combobox "Region" [ref=e177]:
+                      - generic [ref=e180]: LAOS
+                      - generic [ref=e182]: expand_more
+                    - combobox [ref=e183]
+                - generic [ref=e184]:
+                  - generic [ref=e185]:
+                    - generic [ref=e186]:
+                      - generic [ref=e188]:
+                        - generic [ref=e189]: Gender Ratio
+                        - generic [ref=e190]: "*"
+                        - generic [ref=e191]:
+                          - generic "Adjust the gender balance for your player group." [ref=e192] [cursor=pointer]: info
+                          - generic: Adjust the gender balance for your player group.
+                      - generic [ref=e193]: "45"
+                    - generic [ref=e197] [cursor=pointer]:
+                      - slider "Gender Ratio" [active] [ref=e198]: "45"
+                      - generic [ref=e200]: "45"
+                  - generic [ref=e201]:
+                    - generic [ref=e202]: Male 45%
+                    - generic [ref=e203]: Female 55%
+                  - generic [ref=e205]:
+                    - generic [ref=e208]: Ignore gender preference
+                    - switch "Switch off" [ref=e209] [cursor=pointer]
+              - generic [ref=e215]:
+                - generic [ref=e217]:
+                  - generic [ref=e218]: Select your Player Recruitment Method
+                  - generic [ref=e219]:
+                    - generic "Choose the type of players you want to include in this playtest." [ref=e220] [cursor=pointer]: info
+                    - generic: Choose the type of players you want to include in this playtest.
+                - generic [ref=e221]:
+                  - generic [ref=e222]:
+                    - generic [ref=e223]:
+                      - radio [checked] [ref=e224]
+                      - radio [checked] [ref=e225] [cursor=pointer]
+                    - generic [ref=e230]: Gamer
+                  - generic [ref=e231]:
+                    - generic [ref=e232]:
+                      - radio [ref=e233]
+                      - radio [ref=e234] [cursor=pointer]
+                    - generic [ref=e238]: Non Gamer
+              - separator [ref=e240]
+              - generic [ref=e242]:
+                - generic [ref=e246] [cursor=pointer]:
+                  - generic [ref=e248]:
+                    - generic [ref=e249]: Genre Played
+                    - generic [ref=e250]: "*"
+                    - generic [ref=e251]:
+                      - generic "Choose the game genres your players usually play." [ref=e252]: info
+                      - generic: Choose the game genres your players usually play.
+                  - generic [ref=e253]:
+                    - generic [ref=e254]: Select Game Genres
+                    - generic [ref=e255]: stat_minus_1
+                - generic [ref=e257]:
+                  - generic [ref=e259]:
+                    - generic [ref=e260]: Gamer Profile
+                    - generic [ref=e261]: "*"
+                    - generic [ref=e262]:
+                      - generic "Select the player profile that best fits your target audience." [ref=e263] [cursor=pointer]: info
+                      - generic: Select the player profile that best fits your target audience.
+                  - button "Casual" [pressed] [ref=e264] [cursor=pointer]:
+                    - generic [ref=e265]: Casual
+                  - button "Midcore" [ref=e266] [cursor=pointer]:
+                    - generic [ref=e267]: Midcore
+                  - button "Hardcore" [ref=e268] [cursor=pointer]:
+                    - generic [ref=e269]: Hardcore
+              - generic [ref=e271]:
+                - generic [ref=e273]:
+                  - generic [ref=e274]: Select the player’s language
+                  - generic [ref=e275]:
+                    - generic "Select the language players should use to share feedback during the playtest." [ref=e276] [cursor=pointer]: info
+                    - generic: Select the language players should use to share feedback during the playtest.
+                - generic [ref=e277]:
+                  - generic [ref=e278]:
+                    - generic [ref=e279]:
+                      - radio [checked] [ref=e280]
+                      - radio [checked] [ref=e281] [cursor=pointer]
+                    - generic [ref=e286]: English
+                  - generic [ref=e287]:
+                    - generic [ref=e288]:
+                      - radio [ref=e289]
+                      - radio [ref=e290] [cursor=pointer]
+                    - generic [ref=e294]: German
+                  - generic [ref=e295]:
+                    - generic [ref=e296]:
+                      - radio [ref=e297]
+                      - radio [ref=e298] [cursor=pointer]
+                    - generic [ref=e302]: French
+                  - generic [ref=e303]:
+                    - generic [ref=e304]:
+                      - radio [ref=e305]
+                      - radio [ref=e306] [cursor=pointer]
+                    - generic [ref=e310]: Spanish
+                  - generic [ref=e311]:
+                    - generic [ref=e312]:
+                      - radio [ref=e313]
+                      - radio [ref=e314] [cursor=pointer]
+                    - generic [ref=e318]: Italian
+                  - generic [ref=e319]:
+                    - generic [ref=e320]:
+                      - radio [ref=e321]
+                      - radio [ref=e322] [cursor=pointer]
+                    - generic [ref=e326]: Japanese
+                  - generic [ref=e327]:
+                    - generic [ref=e328]:
+                      - radio [ref=e329]
+                      - radio [ref=e330] [cursor=pointer]
+                    - generic [ref=e334]: None of the above
+              - generic [ref=e339]:
+                - generic [ref=e341]:
+                  - generic [ref=e342]: Do you have any additional targeting requirements?
+                  - generic [ref=e343]:
+                    - generic "Enable to define extra player selection criteria." [ref=e344] [cursor=pointer]: info
+                    - generic: Enable to define extra player selection criteria.
+                - switch "Switch off" [ref=e345] [cursor=pointer]
+            - generic [ref=e348]:
+              - button "Save as Draft" [ref=e349] [cursor=pointer]
+              - generic [ref=e350]:
+                - button "arrow_back" [ref=e351] [cursor=pointer]:
+                  - generic [ref=e352]: arrow_back
+                - button "Finish" [ref=e353] [cursor=pointer]
+          - generic [ref=e356]:
+            - paragraph [ref=e357]: Playtest Configuration
+            - generic [ref=e359]:
+              - paragraph [ref=e360]: Player Requirement
+              - generic [ref=e361]:
+                - img "Lysto" [ref=e362]
+                - paragraph [ref=e363]: Lysto
+            - generic [ref=e364]:
+              - paragraph [ref=e365]: Playtest Type
+              - generic [ref=e366]:
+                - img "playtesterOnly" [ref=e367]
+                - paragraph [ref=e368]: Single Session
+            - generic [ref=e369]:
+              - paragraph [ref=e370]: Platform
+              - generic [ref=e372]: android
+            - generic [ref=e373]:
+              - paragraph [ref=e374]: Includes
+              - generic [ref=e377]: Playtest
+            - paragraph [ref=e379]: Requirements
+            - generic [ref=e380]:
+              - paragraph [ref=e381]: ● Gameplay Duration
+              - paragraph [ref=e382]: 30 mins
+            - generic [ref=e383]:
+              - paragraph [ref=e384]: ● Players
+              - paragraph [ref=e385]: "3"
+            - generic [ref=e386]:
+              - paragraph [ref=e387]: ● Region
+              - paragraph [ref=e388]: Laos
+            - generic [ref=e391]:
+              - paragraph [ref=e392]: Total Credits
+              - generic [ref=e393]:
+                - img "credit" [ref=e394]
+                - paragraph [ref=e395]: "3"
+  - alert [ref=e396]
+```
