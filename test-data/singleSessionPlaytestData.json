@@ -1,6 +1,9 @@
 [
   {
     "device": "Android",
-    "orientation": "Portrait"
+    "orientation": "Portrait",
+    "gameLink": "https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf&pcampaignid=web_share",
+    "surveyNeeded": false,
+    "voiceRecordingNeeded": true
   }
 ]

@@ -1,7 +1,8 @@
 import {test, expect} from '@playwright/test';
-import { PageObjectManager } from '../pageobjects/PageObjectManager';
+import { PageObjectManager } from '../pageobjects/PageObjectManager.ts';
 import singleSessionData from '../test-data/singleSessionPlaytestData.json';
-import path from 'path';
+import playtestData from '../test-data/data.json';
+
 
 // test("Login as game dev - positive flow", async ({page}) => {
 //     await page.goto('https://ptweb.lysto.io/', { waitUntil: 'networkidle' });
@@ -35,20 +36,66 @@ singleSessionData.forEach((data) => {
         
         const dashboardPage = pageObjectManager.getDashboardPage();
         // await dashboardPage.closeFtuePopupIfVisible();
-        await dashboardPage.clickNewPlaytestButton();
+
+        await test.step("Click on new playtest button", async () => {
+            await dashboardPage.clickNewPlaytestButton();
+        });
         
+
         const createPlaytestPage = pageObjectManager.getCreatePlaytestPage();
-        await createPlaytestPage.clickSingleSessionButton();
+        await test.step("Click on single session button", async () => {
+            await createPlaytestPage.clickSingleSessionButton();
+        });
 
         const projectDetailsPage = pageObjectManager.getProjectDetailsPage();
-        await projectDetailsPage.fillProjectDetails(data.device, data.orientation);
+        await projectDetailsPage.fillProjectDetails(data.device, data.orientation, data.gameLink);
 
         const playtestSetupPage = pageObjectManager.getPlaytestSetupPage();
-        await playtestSetupPage.fillPlaytestSetupDetails();
+        await playtestSetupPage.fillPlaytestSetupDetails(data.surveyNeeded, data.voiceRecordingNeeded);
 
         const playersPage = pageObjectManager.getPlayersPage();
         // await page.pause();
-        await playersPage.fillPlayersDetails(3, 25, 45, "Laos", ["Casino", "Fighting", "MOBA"]);
+        const numberOfPlayers = 3;
+        const minAge = 25;
+        const maxAge = 45;
+        const region = "Laos";
+        const genres = ["Action", "Action-Adventure", "Adventure"];
+        await playersPage.fillPlayersDetails(numberOfPlayers, minAge, maxAge, region, genres);
+
+        //verify the credits total
+        await playersPage.creditsTotal.waitFor({ state: 'visible' });
+        const creditsTotal = await playersPage.creditsTotal.textContent();
+        expect(Number(creditsTotal)).toEqual(numberOfPlayers * 1);
+
+        await playersPage.finishButton.click();
+
+        //verify the credit total popup
+        await playersPage.creditTotalPopup.waitFor({ state: 'visible' });
+        const creditTotalPopup = await playersPage.creditTotalPopup.textContent();
+        expect(Number(creditTotalPopup)).toEqual(numberOfPlayers * 1);
+
+        //click on create request button
+        await playersPage.createrequestButton.click();
+
+        //click on go to dashboard button
+        await playersPage.goToDashboardButton.click();
+
+        //click on playtests from nav bar
+        const navbar = pageObjectManager.getNavbar();
+        await navbar.clickPlaytests();
+
+        //verify game dev is able to search the playtest
+        const requestListPage = pageObjectManager.getRequestListPage();
+        const isVisible = await requestListPage.searchPlaytest(playtestData.playtestName);
+        expect(isVisible).toBe(true);
+
+        requestListPage.clickonPlaytestCard();
+        page.waitForTimeout(3000);
+
+        
+        
+        
+
         await page.pause();
            
     });
