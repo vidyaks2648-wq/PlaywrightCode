@@ -1,34 +1,43 @@
 import { Page, Locator } from '@playwright/test';
 
 export class PlaytestSetupPage {
-    private page: Page;
-    private gameplayDurationDropdown: Locator;
-    private dropdownListbox: Locator;
-    private customDateRadioButton: Locator;
-    private playtestingInstructionTextArea: Locator;
-    private surveyNoRadioButton: Locator;
-    private nextButton: Locator;
+    readonly page: Page;
+    readonly gameplayDurationDropdown: Locator;
+    readonly dropdownListbox: Locator;
+    readonly customDateRadioButton: Locator;
+    readonly playtestingInstructionTextArea: Locator;
+    readonly surveyNoRadioButton: Locator;
+    readonly enableVoiceRecordingToggle: Locator;
+    readonly nextButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
-        this.gameplayDurationDropdown = this.page.getByRole('combobox', { name: 'GamePlay Duration' });
+        this.gameplayDurationDropdown = this.page.locator("div[role='combobox']");
         this.dropdownListbox = this.page.locator('div.absolute.z-50.w-full.mt-1.bg-surface-bg-primary');
         this.customDateRadioButton = this.page.locator("(//div[@role='radio'])[2]");
         this.playtestingInstructionTextArea = this.page.getByTestId("textarea-field-textarea"); 
         this.surveyNoRadioButton = this.page.locator("(//div[@role='radio'])[4]");
+        this.enableVoiceRecordingToggle = this.page.locator("button[role='switch']");
         this.nextButton = this.page.getByRole('button', { name: 'Next' });  
     }
 
       /**
      * Fills playtest setup details with random duration selection
      */
-      async fillPlaytestSetupDetails(): Promise<void> {
+      async fillPlaytestSetupDetails(surveyNeeded: boolean, voiceRecordingNeeded: boolean): Promise<void> {
         
         // Randomly select a gameplay duration
         await this.selectRandomGameplayDuration();
         // await this.customDateRadioButton.click();
-        await this.playtestingInstructionTextArea.fill("Test the game");
+        if(!surveyNeeded){
         await this.surveyNoRadioButton.click();
+        }
+        if(!voiceRecordingNeeded){
+            await this.enableVoiceRecordingToggle.click({force: true});
+        }
+
+        await this.playtestingInstructionTextArea.fill("Test the game");
+        
         await this.nextButton.click();
         // await this.page.pause();
     }
@@ -51,8 +60,9 @@ export class PlaytestSetupPage {
      * Gets all available options dynamically and selects one randomly
      */
     async selectRandomGameplayDuration(): Promise<string> {
+        await this.gameplayDurationDropdown.waitFor({ state: 'visible', timeout: 10000 });
         // Click the combobox to open the dropdown
-        await this.gameplayDurationDropdown.click();
+        await this.gameplayDurationDropdown.click({force:true});
         
         // Wait for the dropdown to appear
         await this.dropdownListbox.waitFor({ state: 'visible' });

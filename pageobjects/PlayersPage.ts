@@ -2,20 +2,22 @@ import { Page, Locator } from '@playwright/test';
 
 export class PlayersPage {
 
-    private page: Page;
-    private noOfPlayersTextField: Locator;
-    private minAgeThumbSlider: Locator;
-    private maxAgeThumbSlider: Locator;
-    private regionCombobox: Locator;
-    private playersTab: Locator;
-    private genderRatioSlider: Locator;
-    private genreCombobox: Locator;
-    private casualProfileButton: Locator;
-    private midcoreProfileButton: Locator;
-    private hardcoreProfileButton: Locator;
-    private finishButton: Locator;
-    private createrequestButton: Locator;
-    private goToDashboardButton: Locator;
+    readonly page: Page;
+    readonly noOfPlayersTextField: Locator;
+    readonly minAgeThumbSlider: Locator;
+    readonly maxAgeThumbSlider: Locator;
+    readonly regionCombobox: Locator;
+    readonly playersTab: Locator;
+    readonly genderRatioSlider: Locator;
+    readonly genreCombobox: Locator;
+    readonly casualProfileButton: Locator;
+    readonly midcoreProfileButton: Locator;
+    readonly hardcoreProfileButton: Locator;
+    readonly finishButton: Locator;
+    readonly createrequestButton: Locator;
+    readonly goToDashboardButton: Locator;
+    readonly creditsTotal:Locator;
+    readonly creditTotalPopup:Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -25,13 +27,15 @@ export class PlayersPage {
         this.regionCombobox = page.getByRole('combobox', { name: 'Region' });
         this.playersTab = page.getByTestId('tab-label').filter({ hasText: 'Players' });
         this.genderRatioSlider = page.locator('input[type="range"][aria-label*="Gender" i]').first();
-        this.genreCombobox = page.getByRole('combobox', { name: 'Genre Played' });
+        this.genreCombobox = page.locator('//span[text()="Select Game Genres"]');
         this.casualProfileButton = page.getByTestId('selection-chip-label').filter({ hasText: 'Casual' });
         this.midcoreProfileButton = page.getByTestId('selection-chip-label').filter({ hasText: 'Midcore' });
         this.hardcoreProfileButton = page.getByTestId('selection-chip-label').filter({ hasText: 'Hardcore' });
         this.finishButton = page.getByRole('button', { name: 'Finish' });
         this.createrequestButton = page.getByRole('button', { name: 'Create Request' });
         this.goToDashboardButton = page.getByRole('button', { name: 'Go To Dashboard' });
+        this.creditsTotal = page.locator("//p[text()='Total Credits']/following::div/p");
+        this.creditTotalPopup = page.locator("(//p[text()='Total Credits'])[2]/following::div/p");
     }
 
     async fillPlayersDetails(noOfPlayers: number, minAge: number, maxAge: number, region: string, genres: string[]) {
@@ -63,11 +67,11 @@ export class PlayersPage {
 
         await this.selectAllGameProfiles();
 
-        await this.finishButton.click();
+        // await this.finishButton.click();
 
-        await this.createrequestButton.click();
+        // await this.createrequestButton.click();
 
-        await this.goToDashboardButton.click();
+        // await this.goToDashboardButton.click();
     }
 
     async moveAgeSlider(
@@ -209,61 +213,10 @@ export class PlayersPage {
         await this.page.waitForTimeout(500);
         
         // Try multiple strategies to find the genre combobox
-        let combobox: Locator | null = null;
+        this.genreCombobox.waitFor({ state: 'visible', timeout: 10000 });
+        this.genreCombobox.click();
         
-        // Strategy 1: Try the original locator
-        try {
-            await this.genreCombobox.waitFor({ state: 'attached', timeout: 10000 });
-            await this.genreCombobox.waitFor({ state: 'visible', timeout: 10000 });
-            combobox = this.genreCombobox;
-        } catch (e) {
-            // Strategy 2: Try alternative locator with case-insensitive match
-            try {
-                const altCombobox = this.page.getByRole('combobox', { name: /genre/i });
-                await altCombobox.waitFor({ state: 'attached', timeout: 10000 });
-                await altCombobox.waitFor({ state: 'visible', timeout: 10000 });
-                combobox = altCombobox;
-            } catch (e2) {
-                // Strategy 3: Try finding by aria-label directly
-                try {
-                    const altCombobox2 = this.page.locator('[role="combobox"][aria-label*="Genre" i]').first();
-                    await altCombobox2.waitFor({ state: 'attached', timeout: 10000 });
-                    await altCombobox2.waitFor({ state: 'visible', timeout: 10000 });
-                    combobox = altCombobox2;
-                } catch (e3) {
-                    // Strategy 4: Try finding any combobox and check if it contains "genre" text
-                    try {
-                        const allComboboxes = await this.page.locator('[role="combobox"]').all();
-                        for (const cb of allComboboxes) {
-                            const ariaLabel = await cb.getAttribute('aria-label');
-                            if (ariaLabel && ariaLabel.toLowerCase().includes('genre')) {
-                                await cb.waitFor({ state: 'visible', timeout: 5000 });
-                                combobox = cb;
-                                break;
-                            }
-                        }
-                    } catch (e4) {
-                        // If all strategies fail, throw error with helpful message
-                        throw new Error('Genre combobox not found. Make sure you are on the Players page and the combobox is visible. The page may still be loading.');
-                    }
-                }
-            }
-        }
-        
-        if (!combobox) {
-            throw new Error('Genre combobox not found');
-        }
-        
-        // Scroll combobox into view
-        try {
-            await combobox.scrollIntoViewIfNeeded({ timeout: 2000 });
-        } catch (e) {
-            // Continue if scrolling fails
-        }
-        
-        // Click to open the dropdown
-        await combobox.click();
-        await this.page.waitForTimeout(300);
+
 
         // Select each genre (dropdown should stay open for multi-select)
         for (let i = 0; i < genres.length; i++) {
@@ -274,20 +227,10 @@ export class PlayersPage {
             await optionByText.waitFor({ state: 'visible', timeout: 5000 });
             await optionByText.click();
             await this.page.waitForTimeout(200);
-            
-            // If not the last genre, check if dropdown is still open
-            if (i < genres.length - 1) {
-                // Check if dropdown is still open, if not reopen it
-                const isExpanded = await combobox.getAttribute('aria-expanded');
-                if (isExpanded !== 'true') {
-                    await combobox.click();
-                    await this.page.waitForTimeout(300);
-                }
-            }
         }
         
         // Close the dropdown by clicking on the Players tab
-        await this.playersTab.click();
+        //await this.playersTab.click();
     }
 
     /**
