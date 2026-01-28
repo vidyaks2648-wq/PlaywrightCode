@@ -16,8 +16,8 @@ export class PlayersPage {
     readonly finishButton: Locator;
     readonly createrequestButton: Locator;
     readonly goToDashboardButton: Locator;
-    readonly creditsTotal:Locator;
-    readonly creditTotalPopup:Locator;
+    readonly creditsTotal: Locator;
+    readonly creditTotalPopup: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -43,15 +43,15 @@ export class PlayersPage {
         if (minAge >= maxAge) {
             throw new Error(`minAge (${minAge}) must be less than maxAge (${maxAge})`);
         }
-        
+
         // Fill number of players
         await this.noOfPlayersTextField.waitFor({ state: 'visible' });
         await this.noOfPlayersTextField.fill(noOfPlayers.toString());
 
-        
+
         // Set min age first (for range sliders, min should be set before max)
         await this.moveAgeSlider(this.minAgeThumbSlider, minAge);
-        
+
         // Then set max age
         await this.moveAgeSlider(this.maxAgeThumbSlider, maxAge);
 
@@ -60,7 +60,7 @@ export class PlayersPage {
         await this.page.waitForTimeout(300);
 
         // Set the gender ratio slider value
-        await this.setGenderRatio(45);  
+        await this.setGenderRatio(45);
 
         // Select the genres
         await this.selectGenres(genres);
@@ -79,14 +79,14 @@ export class PlayersPage {
         targetValue: number,
         min = 18,
         max = 55
-      ) {
+    ) {
         // Ensure the slider is visible and enabled
         await slider.waitFor({ state: 'visible' });
         await slider.waitFor({ state: 'attached' });
-        
+
         // Scroll into view if needed
         await slider.scrollIntoViewIfNeeded();
-        
+
         // Get the current min and max attributes from the slider
         const minAttr = await slider.getAttribute('min');
         const maxAttr = await slider.getAttribute('max');
@@ -94,30 +94,30 @@ export class PlayersPage {
         const actualMin = minAttr ? parseFloat(minAttr) : min;
         const actualMax = maxAttr ? parseFloat(maxAttr) : max;
         const step = stepAttr ? parseFloat(stepAttr) : 1;
-        
+
         // Clamp the target value to the valid range
         const clampedValue = Math.max(actualMin, Math.min(actualMax, targetValue));
-        
+
         // Try method 1: Use fill() method (works for some range inputs)
         try {
-          await slider.fill(clampedValue.toString());
-          
-          // Verify the value was set
-          const currentValue = await slider.inputValue();
-          if (Math.abs(parseFloat(currentValue) - clampedValue) < step) {
-            return; // Success
-          }
+            await slider.fill(clampedValue.toString());
+
+            // Verify the value was set
+            const currentValue = await slider.inputValue();
+            if (Math.abs(parseFloat(currentValue) - clampedValue) < step) {
+                return; // Success
+            }
         } catch (e) {
-          // fill() didn't work
+            // fill() didn't work
         }
-        
+
         // Final verification
         const finalValue = await slider.inputValue();
         const finalValueNum = parseFloat(finalValue);
         if (Math.abs(finalValueNum - clampedValue) > step) {
-          console.warn(`Slider value ${finalValueNum} does not match target ${clampedValue}`);
+            console.warn(`Slider value ${finalValueNum} does not match target ${clampedValue}`);
         }
-      }
+    }
 
     /**
      * Selects a country/region from the region combobox dropdown
@@ -126,26 +126,26 @@ export class PlayersPage {
     async selectRegion(countryName: string): Promise<void> {
         // Wait for the combobox to be visible
         await this.regionCombobox.waitFor({ state: 'visible' });
-        
+
         // Try to scroll into view, but don't fail if it times out
         try {
             await this.regionCombobox.scrollIntoViewIfNeeded({ timeout: 2000 });
         } catch (e) {
             // Continue if scrolling fails
         }
-        
+
         // Click to open the dropdown
         await this.regionCombobox.click();
         // await this.page.waitForTimeout(300);
-        
+
         // Select the country option using text locator (this method works)
         const optionByText = this.page.locator(`text="${countryName}"`).first();
         await optionByText.waitFor({ state: 'visible', timeout: 5000 });
         await optionByText.click();
-        
+
         // Close the dropdown by clicking on the Players tab
         await this.playersTab.click();
-        
+
 
 
     }
@@ -158,14 +158,14 @@ export class PlayersPage {
 
         const slider = this.genderRatioSlider
         await slider.waitFor({ state: 'visible', timeout: 10000 });
-        
+
         // Scroll into view if needed
         try {
             await slider.scrollIntoViewIfNeeded({ timeout: 2000 });
         } catch (e) {
             // Continue if scrolling fails
         }
-        
+
         // Get the current min and max attributes from the slider
         const minAttr = await slider.getAttribute('min');
         const maxAttr = await slider.getAttribute('max');
@@ -173,18 +173,18 @@ export class PlayersPage {
         const actualMin = minAttr ? parseFloat(minAttr) : 0;
         const actualMax = maxAttr ? parseFloat(maxAttr) : 100;
         const step = stepAttr ? parseFloat(stepAttr) : 1;
-        
+
         // Clamp the target value to the valid range (0-100)
         const clampedValue = Math.max(actualMin, Math.min(actualMax, genderRatio));
-        
+
         // Set the value using fill() method
         await slider.fill(clampedValue.toString());
         await this.page.waitForTimeout(300);
-        
+
         // Verify the value was set
         const currentValue = await slider.inputValue();
         const currentValueNum = parseFloat(currentValue);
-        
+
         if (Math.abs(currentValueNum - clampedValue) > step) {
             console.warn(`Gender ratio slider value ${currentValueNum} does not match target ${clampedValue}`);
         }
@@ -195,40 +195,40 @@ export class PlayersPage {
      * @param genres - Array of genre names to select (max 3 genres)
      */
     async selectGenres(genres: string[]): Promise<void> {
-      // Validate that we don't select more than 3 genres
-      if (genres.length > 3) {
+        // Validate that we don't select more than 3 genres
+        if (genres.length > 3) {
             throw new Error(`Cannot select more than 3 genres. Provided: ${genres.length}`);
         }
 
         // First, ensure we're on the Players page by waiting for the Players tab
         await this.playersTab.waitFor({ state: 'visible', timeout: 10000 });
-        
+
         // Wait for page to be ready
-        await this.page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
+        await this.page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => { });
         await this.page.waitForTimeout(1000);
-        
+
         await this.scrollToBottom();
-        
+
         // Wait a bit for page to settle after scrolling
         await this.page.waitForTimeout(500);
-        
+
         // Try multiple strategies to find the genre combobox
         this.genreCombobox.waitFor({ state: 'visible', timeout: 10000 });
         this.genreCombobox.click();
-        
+
 
 
         // Select each genre (dropdown should stay open for multi-select)
         for (let i = 0; i < genres.length; i++) {
             const genre = genres[i];
-            
+
             // Select the genre option using text locator
             const optionByText = this.page.locator(`text="${genre}"`).first();
             await optionByText.waitFor({ state: 'visible', timeout: 5000 });
             await optionByText.click();
             await this.page.waitForTimeout(200);
         }
-        
+
         // Close the dropdown by clicking on the Players tab
         //await this.playersTab.click();
     }
@@ -249,7 +249,7 @@ export class PlayersPage {
             );
             window.scrollTo(0, scrollHeight);
         });
-        
+
         // Also try scrolling to Players tab to ensure we're at the bottom
         try {
             await this.playersTab.scrollIntoViewIfNeeded({ timeout: 2000 });
@@ -268,7 +268,7 @@ export class PlayersPage {
         const casualButton = this.casualProfileButton.locator('..');
         const midcoreButton = this.midcoreProfileButton.locator('..');
         const hardcoreButton = this.hardcoreProfileButton.locator('..');
-        
+
         // Select Casual profile button - try multiple approaches
         await this.casualProfileButton.waitFor({ state: 'visible', timeout: 10000 });
         try {
@@ -279,13 +279,13 @@ export class PlayersPage {
         // Click the button element directly
         await casualButton.click({ force: true });
         await this.page.waitForTimeout(500);
-        
+
         // Verify Casual is selected, if not try clicking again
         const casualSelected = await casualButton.getAttribute('data-selected');
         if (casualSelected !== 'true') {
             await casualButton.click({ force: true });
         }
-        
+
         // Select Midcore profile button
         await this.midcoreProfileButton.waitFor({ state: 'visible', timeout: 10000 });
         try {
@@ -294,7 +294,7 @@ export class PlayersPage {
             // Continue if scrolling fails
         }
         await midcoreButton.click({ force: true });
-        
+
         // Select Hardcore profile button
         await this.hardcoreProfileButton.waitFor({ state: 'visible', timeout: 10000 });
         try {
@@ -303,5 +303,5 @@ export class PlayersPage {
             // Continue if scrolling fails
         }
         await hardcoreButton.click({ force: true });
-      }
+    }
 }
