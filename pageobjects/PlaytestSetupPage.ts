@@ -15,29 +15,29 @@ export class PlaytestSetupPage {
         this.gameplayDurationDropdown = this.page.locator("div[role='combobox']");
         this.dropdownListbox = this.page.locator('div.absolute.z-50.w-full.mt-1.bg-surface-bg-primary');
         this.customDateRadioButton = this.page.locator("(//div[@role='radio'])[2]");
-        this.playtestingInstructionTextArea = this.page.getByTestId("textarea-field-textarea"); 
+        this.playtestingInstructionTextArea = this.page.getByTestId("textarea-field-textarea");
         this.surveyNoRadioButton = this.page.locator("(//div[@role='radio'])[4]");
         this.enableVoiceRecordingToggle = this.page.locator("button[role='switch']");
-        this.nextButton = this.page.getByRole('button', { name: 'Next' });  
+        this.nextButton = this.page.getByRole('button', { name: 'Next' });
     }
 
-      /**
-     * Fills playtest setup details with random duration selection
-     */
-      async fillPlaytestSetupDetails(surveyNeeded: boolean, voiceRecordingNeeded: boolean): Promise<void> {
-        
+    /**
+   * Fills playtest setup details with random duration selection
+   */
+    async fillPlaytestSetupDetails(surveyNeeded: boolean, voiceRecordingNeeded: boolean): Promise<void> {
+
         // Randomly select a gameplay duration
         await this.selectRandomGameplayDuration();
         // await this.customDateRadioButton.click();
-        if(!surveyNeeded){
-        await this.surveyNoRadioButton.click();
+        if (!surveyNeeded) {
+            await this.surveyNoRadioButton.click();
         }
-        if(!voiceRecordingNeeded){
-            await this.enableVoiceRecordingToggle.click({force: true});
+        if (!voiceRecordingNeeded) {
+            await this.enableVoiceRecordingToggle.click({ force: true });
         }
 
         await this.playtestingInstructionTextArea.fill("Test the game");
-        
+
         await this.nextButton.click();
         // await this.page.pause();
     }
@@ -49,7 +49,7 @@ export class PlaytestSetupPage {
     async selectGameplayDuration(duration: string): Promise<void> {
         // Click the combobox to open the dropdown
         await this.gameplayDurationDropdown.click();
-        
+
         // Wait for the dropdown to appear and select the option by text
         await this.dropdownListbox.waitFor({ state: 'visible' });
         await this.dropdownListbox.getByText(duration, { exact: true }).click();
@@ -62,27 +62,27 @@ export class PlaytestSetupPage {
     async selectRandomGameplayDuration(): Promise<string> {
         await this.gameplayDurationDropdown.waitFor({ state: 'visible', timeout: 10000 });
         // Click the combobox to open the dropdown
-        await this.gameplayDurationDropdown.click({force:true});
-        
+        await this.gameplayDurationDropdown.click({ force: true });
+
         // Wait for the dropdown to appear
         await this.dropdownListbox.waitFor({ state: 'visible' });
-        
+
         // Get all available option divs (divs with cursor-pointer class)
         const options = await this.dropdownListbox.locator('div.cursor-pointer').all();
-        
+
         if (options.length === 0) {
             throw new Error('No duration options found in the dropdown');
         }
-        
+
         // Select a random option
         const randomIndex = Math.floor(Math.random() * options.length);
         const selectedOption = options[randomIndex];
-        
+
         // Get the duration text from the selected option
         const durationText = await selectedOption.locator('div.font-sans.text-sm').first().textContent();
-        
+
         await selectedOption.click();
-        
+
         return durationText?.trim() || '';
     }
 

@@ -5,10 +5,8 @@ import { CreatePlaytestPage } from './CreatePlaytestPage';
 import { ProjectDetailsPage } from './ProjectDetailsPage';
 import { PlaytestSetupPage } from './PlaytestSetupPage';
 import { PlayersPage } from './PlayersPage';
-import {Navbar} from './Navbar';
-import {RequestListPage} from './RequestListPage';
-
-
+import { Navbar } from './Navbar';
+import { RequestListPage } from './RequestListPage';
 
 export class PageObjectManager {
     private page: Page;
@@ -20,6 +18,7 @@ export class PageObjectManager {
     private playersPage: PlayersPage;
     private navbar: Navbar;
     private requestListPage: RequestListPage;
+
     constructor(page: Page) {
         this.page = page;
         this.loginPage = new LoginPage(this.page);
@@ -42,7 +41,7 @@ export class PageObjectManager {
     getCreatePlaytestPage() {
         return this.createPlaytestPage;
     }
-    
+
     getProjectDetailsPage() {
         return this.ProjectDetailsPage;
     }

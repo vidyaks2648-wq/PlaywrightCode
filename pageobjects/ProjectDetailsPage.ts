@@ -58,11 +58,7 @@ export class ProjectDetailsPage {
 
         switch (playtestingDevice) {
             case "Android":
-                await this.mobileButton.click();
-                break;
             case "iOS":
-                await this.mobileButton.click();
-                break;
             case "Mobile":
                 await this.mobileButton.click();
                 break;
@@ -95,7 +91,7 @@ export class ProjectDetailsPage {
             case "iOS":
                 await this.androidSwitch.click();
                 await this.iosSwitch.click();
-                await this.iosLinkTextField.fill(gameLink[1]);
+                await this.iosLinkTextField.fill(gameLink[0]);
                 await this.waitForGameIconToLoad(playtestingDevice);
                 break;
             case "Mobile":
@@ -113,8 +109,6 @@ export class ProjectDetailsPage {
 
         // This method is used to upload the game icon
         // await this.uploadGameIcon("candyCrush.png");
-
-
 
 
         // await this.linkTextField.fill(gameLink);
@@ -140,7 +134,7 @@ export class ProjectDetailsPage {
         // }
 
         await this.nextButton.waitFor({ state: 'visible' });
-        await this.nextButton.click({ delay: 5000 });
+        await this.nextButton.click();
 
     }
 
