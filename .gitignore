@@ -2,3 +2,4 @@
 /test-results
 .env
 .DS_Store
+/playwright-report/data/*

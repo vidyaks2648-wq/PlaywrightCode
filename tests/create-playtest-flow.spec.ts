@@ -1,4 +1,4 @@
-import {test, expect} from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { PageObjectManager } from '../pageobjects/PageObjectManager.ts';
 import singleSessionData from '../test-data/singleSessionPlaytestData.json';
 import playtestData from '../test-data/data.json';
@@ -18,29 +18,28 @@ import playtestData from '../test-data/data.json';
 // }); 
 
 singleSessionData.forEach((data) => {
-    test(`Create a single session playtest for ${data.device} device with ${data.orientation} orientation`, async ({page}) => {
+    test(`Create a single session playtest for ${data.device} device with ${data.orientation} orientation`, async ({ page }) => {
         // const context = await browser.newContext({storageState: path.resolve(__dirname, '../cookies/storageGameDevLogin.json')});
         // const page = await context.newPage();
-        
+
         // await page.goto('https://ptweb.lysto.io/dashboard', { waitUntil: 'networkidle' });
 
         await page.goto('https://ptweb.lysto.io/', { waitUntil: 'networkidle' });
         await expect(page).toHaveTitle("Lysto Playtest");
-    
+
         const pageObjectManager = new PageObjectManager(page);
         const loginPage = pageObjectManager.getLoginPage();
         await loginPage.clickGameDevLink();
         await test.step("Enter emailId and click Login button", async () => {
             await loginPage.useTestLogin("kiran@emerson.com");
         });
-        
+
         const dashboardPage = pageObjectManager.getDashboardPage();
         // await dashboardPage.closeFtuePopupIfVisible();
 
         await test.step("Click on new playtest button", async () => {
             await dashboardPage.clickNewPlaytestButton();
         });
-        
 
         const createPlaytestPage = pageObjectManager.getCreatePlaytestPage();
         await test.step("Click on single session button", async () => {
@@ -92,11 +91,7 @@ singleSessionData.forEach((data) => {
         requestListPage.clickonPlaytestCard();
         page.waitForTimeout(3000);
 
-        
-        
-        
-
         await page.pause();
-           
+
     });
 });
