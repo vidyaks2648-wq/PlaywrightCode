@@ -145,9 +145,6 @@ export class PlayersPage {
 
         // Close the dropdown by clicking on the Players tab
         await this.playersTab.click();
-
-
-
     }
 
     /**

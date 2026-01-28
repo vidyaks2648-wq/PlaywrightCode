@@ -15,7 +15,7 @@ export class RequestListPage {
         this.page = page;
         this.searchInput = page.locator("//input[@placeholder='Search playtests']");
         this.searchButton = page.locator("//span[text()='search']");
-        this.playtestCard = page.locator("//span[text()='"+data.playtestName+"']");
+        this.playtestCard = page.locator("//span[text()='" + data.playtestName + "']");
         this.moreActionsButton = page.locator("//button[@aria-label='More actions']");
         this.editButton = page.locator("//div[text()='Edit']");
         this.deleteButton = page.locator("//div[text()='Delete']");

@@ -1,6 +1,6 @@
 import { Page, Locator } from '@playwright/test';
 
-export class LoginPage {   
+export class LoginPage {
     private page: Page;
     private gameDevLink: Locator;
     private emailField: Locator;

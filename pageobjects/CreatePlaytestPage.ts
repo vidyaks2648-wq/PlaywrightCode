@@ -32,7 +32,7 @@ export class CreatePlaytestPage {
     async clickSurveyButton() {
         await this.surveyButton.click();
     }
-    
+
     async clickConceptButton() {
         await this.conceptButton.click();
     }
