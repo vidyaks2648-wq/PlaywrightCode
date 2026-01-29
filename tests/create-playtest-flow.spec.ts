@@ -2,6 +2,9 @@ import { test, expect } from '@playwright/test';
 import { PageObjectManager } from '../pageobjects/PageObjectManager.ts';
 import singleSessionData from '../test-data/singleSessionPlaytestData.json';
 import playtestData from '../test-data/data.json';
+import  {getCredits } from '../reusableFunctions/CreditsConfig.js';
+import { readJson } from '../reusableFunctions/readJson.ts';
+
 
 
 // test("Login as game dev - positive flow", async ({page}) => {
@@ -24,7 +27,7 @@ singleSessionData.forEach((data) => {
 
         // await page.goto('https://ptweb.lysto.io/dashboard', { waitUntil: 'networkidle' });
 
-        await page.goto('https://ptweb.lysto.io/', { waitUntil: 'networkidle' });
+        await page.goto('https://ptweb.lysto.io', { waitUntil: 'networkidle' });
         await expect(page).toHaveTitle("Lysto Playtest");
 
         const pageObjectManager = new PageObjectManager(page);
@@ -64,20 +67,30 @@ singleSessionData.forEach((data) => {
         //verify the credits total
         await playersPage.creditsTotal.waitFor({ state: 'visible' });
         const creditsTotal = await playersPage.creditsTotal.textContent();
-        expect(Number(creditsTotal)).toEqual(numberOfPlayers * 1);
+        const creditsexpected :number = await getCredits("playtest", "standard", numberOfPlayers, 1, data.voiceRecordingNeeded);
 
-        await playersPage.finishButton.click();
+        expect(Number(creditsTotal)).toEqual(creditsexpected);
+
+        const surveyPage = pageObjectManager.getSurveyPage();
+        if(data.surveyNeeded){
+            await playersPage.clickNextButton();
+            await surveyPage.fillSurveyForm("https://docs.google.com/spreadsheets/d/1p18aKo8xIIDkMyj3CwptFobQRq3dhPbAOK1e4gpJj58/edit?usp=sharing");
+            await surveyPage.clickFinishButton();
+        }
+        else{
+            await playersPage.clickFinishButton();
+        }
 
         //verify the credit total popup
         await playersPage.creditTotalPopup.waitFor({ state: 'visible' });
         const creditTotalPopup = await playersPage.creditTotalPopup.textContent();
-        expect(Number(creditTotalPopup)).toEqual(numberOfPlayers * 1);
+        expect(Number(creditTotalPopup)).toEqual(creditsexpected);
 
         //click on create request button
-        await playersPage.createrequestButton.click();
+        await playersPage.clickCreateRequestButton();
 
         //click on go to dashboard button
-        await playersPage.goToDashboardButton.click();
+        await playersPage.clickGoToDashboardButton();
 
         //click on playtests from nav bar
         const navbar = pageObjectManager.getNavbar();
@@ -85,11 +98,13 @@ singleSessionData.forEach((data) => {
 
         //verify game dev is able to search the playtest
         const requestListPage = pageObjectManager.getRequestListPage();
+        const filePath = './test-data/data.json';
+        const playtestData = readJson(filePath);
         const isVisible = await requestListPage.searchPlaytest(playtestData.playtestName);
         expect(isVisible).toBe(true);
 
-        requestListPage.clickonPlaytestCard();
-        page.waitForTimeout(3000);
+        await requestListPage.clickonPlaytestCard();
+        await page.waitForTimeout(3000);
 
         await page.pause();
 

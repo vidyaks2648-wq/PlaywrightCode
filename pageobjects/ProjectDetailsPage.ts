@@ -1,7 +1,9 @@
 import { Page, Locator } from '@playwright/test';
 import data from '../test-data/data.json';
 import path from 'path';
-
+import * as fs from 'fs';
+import { readJson } from '../reusableFunctions/readJson';
+import { writeJson } from '../reusableFunctions/readJson';
 
 export class ProjectDetailsPage {
     readonly page: Page;
@@ -161,9 +163,19 @@ export class ProjectDetailsPage {
         hours = hours ? hours : 12; // Convert 0 to 12
         const hh = String(hours).padStart(2, '0');
 
-        // Final timestamp
+
+        // Step 1: Read JSON file
+        const filePath = './test-data/data.json';
+        const data = readJson(filePath);
+
+        // Step 2: Update value
         const timestamp = `${dd}-${mm}-${yy}-${hh}-${minutes}-${seconds}-${ampm}`;
         data.playtestName = `${prefix}-${timestamp}`;
+
+        // Step 3: Write back to file
+        writeJson(filePath, data);
+
+
 
         return `${prefix}-${timestamp}`;
     }

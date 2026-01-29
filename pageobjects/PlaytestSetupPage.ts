@@ -12,8 +12,8 @@ export class PlaytestSetupPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.gameplayDurationDropdown = this.page.locator("div[role='combobox']");
-        this.dropdownListbox = this.page.locator('div.absolute.z-50.w-full.mt-1.bg-surface-bg-primary');
+        this.gameplayDurationDropdown = this.page.locator("//span[text()='15 mins']");
+        this.dropdownListbox = this.page.locator('//select[@class="sr-only"]');
         this.customDateRadioButton = this.page.locator("(//div[@role='radio'])[2]");
         this.playtestingInstructionTextArea = this.page.getByTestId("textarea-field-textarea");
         this.surveyNoRadioButton = this.page.locator("(//div[@role='radio'])[4]");
@@ -66,24 +66,28 @@ export class PlaytestSetupPage {
 
         // Wait for the dropdown to appear
         await this.dropdownListbox.waitFor({ state: 'visible' });
+        
+        // // Get all available option divs (divs with cursor-pointer class)
+        // const options = await this.dropdownListbox.locator('option').all();
+        
+        // if (options.length === 0) {
+        //     throw new Error('No duration options found in the dropdown');
+        // }
+        
+        // // Select a random option
+        // const randomIndex = Math.floor(Math.random() * options.length);
+        // const selectedOption = options[randomIndex];
+        
+        // // Get the duration text from the selected option
+        // const durationText = await selectedOption.first().textContent();
+        
+        // await selectedOption.click();
 
-        // Get all available option divs (divs with cursor-pointer class)
-        const options = await this.dropdownListbox.locator('div.cursor-pointer').all();
-
-        if (options.length === 0) {
-            throw new Error('No duration options found in the dropdown');
-        }
-
-        // Select a random option
-        const randomIndex = Math.floor(Math.random() * options.length);
-        const selectedOption = options[randomIndex];
-
-        // Get the duration text from the selected option
-        const durationText = await selectedOption.locator('div.font-sans.text-sm').first().textContent();
-
-        await selectedOption.click();
-
-        return durationText?.trim() || '';
+        let duration =["5","10","15","20","30","45","60"];
+        let randomDuration = duration[Math.floor(Math.random() * duration.length)];
+        await this.dropdownListbox.selectOption({value: randomDuration});
+        
+        return randomDuration;
     }
 
     /**
