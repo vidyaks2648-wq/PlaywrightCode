@@ -22,6 +22,7 @@ export class PageObjectManager {
     private navbar: Navbar;
     private requestListPage: RequestListPage;
     private surveyPage: SurveyPage;
+
     constructor(page: Page) {
         this.page = page;
         this.loginPage = new LoginPage(this.page);
@@ -45,7 +46,7 @@ export class PageObjectManager {
     getCreatePlaytestPage() {
         return this.createPlaytestPage;
     }
-    
+
     getProjectDetailsPage() {
         return this.ProjectDetailsPage;
     }

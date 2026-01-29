@@ -31,9 +31,9 @@ export class DashboardPage {
         } catch (e) {
             console.log("FTUE popup not visible");
         }
-        
+
         // await this.page.pause();
-        
+
         // Wait for and close "Tell us what you do" popup if visible
         try {
             await this.gameDesignerButton.waitFor({ state: 'visible', timeout: 3000 });
@@ -42,11 +42,11 @@ export class DashboardPage {
             await this.tellUsWhatYouDoContinueButton.click();
             await this.ftueBannerCloseButton.click();
         } catch (e) {
-           console.log("'Tell us what you do' popup is not visible");
+            console.log("'Tell us what you do' popup is not visible");
         }
-        
+
         // await this.page.pause();
-        await this.newPlaytestButton.click();   
+        await this.newPlaytestButton.click();
     }
-    
+
 }
