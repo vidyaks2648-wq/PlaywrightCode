@@ -7,6 +7,7 @@ import { PlaytestSetupPage } from './PlaytestSetupPage';
 import { PlayersPage } from './PlayersPage';
 import {Navbar} from './Navbar';
 import {RequestListPage} from './RequestListPage';
+import {SurveyPage} from './SurveyPage';
 
 
 
@@ -20,6 +21,7 @@ export class PageObjectManager {
     private playersPage: PlayersPage;
     private navbar: Navbar;
     private requestListPage: RequestListPage;
+    private surveyPage: SurveyPage;
     constructor(page: Page) {
         this.page = page;
         this.loginPage = new LoginPage(this.page);
@@ -30,6 +32,7 @@ export class PageObjectManager {
         this.playersPage = new PlayersPage(this.page);
         this.navbar = new Navbar(this.page);
         this.requestListPage = new RequestListPage(this.page);
+        this.surveyPage= new SurveyPage(this.page);
     }
 
     getLoginPage() {
@@ -61,6 +64,10 @@ export class PageObjectManager {
 
     getRequestListPage() {
         return this.requestListPage;
+    }
+
+    getSurveyPage() {
+        return this.surveyPage;
     }
 
 }

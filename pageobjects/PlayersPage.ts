@@ -18,6 +18,7 @@ export class PlayersPage {
     readonly goToDashboardButton: Locator;
     readonly creditsTotal: Locator;
     readonly creditTotalPopup: Locator;
+    readonly nextButton: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -27,11 +28,12 @@ export class PlayersPage {
         this.regionCombobox = page.getByRole('combobox', { name: 'Region' });
         this.playersTab = page.getByTestId('tab-label').filter({ hasText: 'Players' });
         this.genderRatioSlider = page.locator('input[type="range"][aria-label*="Gender" i]').first();
-        this.genreCombobox = page.locator('//span[text()="Select Game Genres"]');
+        this.genreCombobox = page.locator('//span[text()="Select game genres"]');
         this.casualProfileButton = page.getByTestId('selection-chip-label').filter({ hasText: 'Casual' });
         this.midcoreProfileButton = page.getByTestId('selection-chip-label').filter({ hasText: 'Midcore' });
         this.hardcoreProfileButton = page.getByTestId('selection-chip-label').filter({ hasText: 'Hardcore' });
         this.finishButton = page.getByRole('button', { name: 'Finish' });
+        this.nextButton = page.getByRole('button', { name: 'Next' });
         this.createrequestButton = page.getByRole('button', { name: 'Create Request' });
         this.goToDashboardButton = page.getByRole('button', { name: 'Go To Dashboard' });
         this.creditsTotal = page.locator("//p[text()='Total Credits']/following::div/p");
@@ -303,5 +305,25 @@ export class PlayersPage {
             // Continue if scrolling fails
         }
         await hardcoreButton.click({ force: true });
+    }
+
+    async clickFinishButton(): Promise<void> {
+        await this.finishButton.waitFor({ state: 'visible', timeout: 10000 });
+        await this.finishButton.click({ force: true });
+    }
+
+    async clickCreateRequestButton(): Promise<void> {
+        await this.createrequestButton.waitFor({ state: 'visible', timeout: 10000 });
+        await this.createrequestButton.click({ force: true });
+    }
+
+    async clickGoToDashboardButton(): Promise<void> {
+        await this.goToDashboardButton.waitFor({ state: 'visible', timeout: 10000 });
+        await this.goToDashboardButton.click({ force: true });
+    }
+
+    async clickNextButton(): Promise<void> {
+        await this.nextButton.waitFor({ state: 'visible', timeout: 10000 });
+        await this.nextButton.click({ force: true });
     }
 }
