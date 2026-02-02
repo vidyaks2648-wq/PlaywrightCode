@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { PageObjectManager } from '../pageobjects/PageObjectManager.ts';
 import singleSessionData from '../test-data/singleSessionPlaytestData.json';
 import playtestData from '../test-data/data.json';
-import  {getCredits } from '../reusableFunctions/CreditsConfig.js';
+import { getCredits } from '../reusableFunctions/CreditsConfig.js';
 import { readJson } from '../reusableFunctions/readJson.ts';
 
 
@@ -53,6 +53,7 @@ singleSessionData.forEach((data) => {
         await projectDetailsPage.fillProjectDetails(data.device, data.orientation, data.gameLink);
 
         const playtestSetupPage = pageObjectManager.getPlaytestSetupPage();
+
         await playtestSetupPage.fillPlaytestSetupDetails(data.surveyNeeded, data.voiceRecordingNeeded);
 
         const playersPage = pageObjectManager.getPlayersPage();
@@ -67,17 +68,17 @@ singleSessionData.forEach((data) => {
         //verify the credits total
         await playersPage.creditsTotal.waitFor({ state: 'visible' });
         const creditsTotal = await playersPage.creditsTotal.textContent();
-        const creditsexpected :number = await getCredits("playtest", "standard", numberOfPlayers, 1, data.voiceRecordingNeeded);
+        const creditsexpected: number = await getCredits("playtest", "standard", numberOfPlayers, 1, data.voiceRecordingNeeded);
 
         expect(Number(creditsTotal)).toEqual(creditsexpected);
 
         const surveyPage = pageObjectManager.getSurveyPage();
-        if(data.surveyNeeded){
+        if (data.surveyNeeded) {
             await playersPage.clickNextButton();
             await surveyPage.fillSurveyForm("https://docs.google.com/spreadsheets/d/1p18aKo8xIIDkMyj3CwptFobQRq3dhPbAOK1e4gpJj58/edit?usp=sharing");
             await surveyPage.clickFinishButton();
         }
-        else{
+        else {
             await playersPage.clickFinishButton();
         }
 

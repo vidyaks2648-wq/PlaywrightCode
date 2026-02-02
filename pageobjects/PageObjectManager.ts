@@ -5,9 +5,11 @@ import { CreatePlaytestPage } from './CreatePlaytestPage';
 import { ProjectDetailsPage } from './ProjectDetailsPage';
 import { PlaytestSetupPage } from './PlaytestSetupPage';
 import { PlayersPage } from './PlayersPage';
-import {Navbar} from './Navbar';
-import {RequestListPage} from './RequestListPage';
-import {SurveyPage} from './SurveyPage';
+import { Navbar } from './Navbar';
+import { RequestListPage } from './RequestListPage';
+import { SurveyPage } from './SurveyPage';
+import { SurveySetupPage } from './SurveySetupPage';
+import { ConceptPlaytestSetupPage } from './ConceptPlaytestSetupPage';
 
 
 
@@ -22,7 +24,8 @@ export class PageObjectManager {
     private navbar: Navbar;
     private requestListPage: RequestListPage;
     private surveyPage: SurveyPage;
-
+    private surveySetupPage: SurveySetupPage;
+    private conceptPlaytestSetupPage: ConceptPlaytestSetupPage;
     constructor(page: Page) {
         this.page = page;
         this.loginPage = new LoginPage(this.page);
@@ -33,7 +36,9 @@ export class PageObjectManager {
         this.playersPage = new PlayersPage(this.page);
         this.navbar = new Navbar(this.page);
         this.requestListPage = new RequestListPage(this.page);
-        this.surveyPage= new SurveyPage(this.page);
+        this.surveyPage = new SurveyPage(this.page);
+        this.surveySetupPage = new SurveySetupPage(this.page);
+        this.conceptPlaytestSetupPage = new ConceptPlaytestSetupPage(this.page);
     }
 
     getLoginPage() {
@@ -69,6 +74,14 @@ export class PageObjectManager {
 
     getSurveyPage() {
         return this.surveyPage;
+    }
+
+    getSurveySetupPage() {
+        return this.surveySetupPage;
+    }
+
+    getConceptPlaytestSetupPage() {
+        return this.conceptPlaytestSetupPage;
     }
 
 }

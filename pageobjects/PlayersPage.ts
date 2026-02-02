@@ -19,6 +19,8 @@ export class PlayersPage {
     readonly creditsTotal: Locator;
     readonly creditTotalPopup: Locator;
     readonly nextButton: Locator;
+    readonly byopsectionButton: Locator;
+    readonly headphoneOptionalToggle: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -38,36 +40,51 @@ export class PlayersPage {
         this.goToDashboardButton = page.getByRole('button', { name: 'Go To Dashboard' });
         this.creditsTotal = page.locator("//p[text()='Total Credits']/following::div/p");
         this.creditTotalPopup = page.locator("(//p[text()='Total Credits'])[2]/following::div/p");
+        this.byopsectionButton = page.locator("//div[text()='Bring Your Own Players']");
+        this.headphoneOptionalToggle = page.locator("button[role='switch']").nth(0);
     }
 
-    async fillPlayersDetails(noOfPlayers: number, minAge: number, maxAge: number, region: string, genres: string[]) {
-        // Validate that minAge is less than maxAge
-        if (minAge >= maxAge) {
-            throw new Error(`minAge (${minAge}) must be less than maxAge (${maxAge})`);
+    async fillPlayersDetails(noOfPlayers: number, minAge: number, maxAge: number, region: string, genres: string[], isByop?: boolean, isHeadphonesOptional?: boolean) {
+        if (!isByop) {
+            // Validate that minAge is less than maxAge
+            if (minAge >= maxAge) {
+                throw new Error(`minAge (${minAge}) must be less than maxAge (${maxAge})`);
+            }
+
+            // Fill number of players
+            await this.noOfPlayersTextField.waitFor({ state: 'visible' });
+            await this.noOfPlayersTextField.fill(noOfPlayers.toString());
+
+
+            // Set min age first (for range sliders, min should be set before max)
+            await this.moveAgeSlider(this.minAgeThumbSlider, minAge);
+
+            // Then set max age
+            await this.moveAgeSlider(this.maxAgeThumbSlider, maxAge);
+
+            // Select region
+            await this.selectRegion(region);
+            await this.page.waitForTimeout(300);
+
+            // Set the gender ratio slider value
+            await this.setGenderRatio(45);
+
+            // Select the genres
+            await this.selectGenres(genres);
+
+            await this.selectAllGameProfiles();
         }
+        else {
+            await this.byopsectionButton.click();
+            await this.noOfPlayersTextField.waitFor({ state: 'visible' });
+            await this.noOfPlayersTextField.fill(noOfPlayers.toString());
 
-        // Fill number of players
-        await this.noOfPlayersTextField.waitFor({ state: 'visible' });
-        await this.noOfPlayersTextField.fill(noOfPlayers.toString());
+            //disable the headphoneoptional toggle
+            if (isHeadphonesOptional) {
+                await this.headphoneOptionalToggle.click({ force: true });
+            }
 
-
-        // Set min age first (for range sliders, min should be set before max)
-        await this.moveAgeSlider(this.minAgeThumbSlider, minAge);
-
-        // Then set max age
-        await this.moveAgeSlider(this.maxAgeThumbSlider, maxAge);
-
-        // Select region
-        await this.selectRegion(region);
-        await this.page.waitForTimeout(300);
-
-        // Set the gender ratio slider value
-        await this.setGenderRatio(45);
-
-        // Select the genres
-        await this.selectGenres(genres);
-
-        await this.selectAllGameProfiles();
+        }
 
         // await this.finishButton.click();
 
