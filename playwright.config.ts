@@ -42,14 +42,14 @@ export default defineConfig({
       name: 'chromium',
       use: {
         headless: isHeadless,
-    // In headless mode: fixed viewport. In headed mode: viewport null (use window size)
-    viewport: isHeadless ? { width: 1920, height: 1080 } : null,
-    launchOptions: {
-      // In headed mode, explicitly set window size
-      args: isHeadless
-        ? []
-        : ['--window-size=1920,1080'], // forces headed window to full HD
-    },
+        // In headless mode: fixed viewport. In headed mode: viewport null (use window size)
+        viewport: isHeadless ? { width: 1920, height: 1080 } : null,
+        launchOptions: {
+          // In headed mode, explicitly set window size
+          args: isHeadless
+            ? []
+            : ['--window-size=1920,1080'], // forces headed window to full HD
+        },
       },
     },
   ],

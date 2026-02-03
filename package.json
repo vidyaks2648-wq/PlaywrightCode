@@ -3,7 +3,13 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "test:stg": "ENVIRONMENT=STG playwright test",
+    "test:test": "ENVIRONMENT=TEST playwright test",
+    "test:prod": "ENVIRONMENT=PROD playwright test",
+    "test:dev": "ENVIRONMENT=DEV playwright test"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
