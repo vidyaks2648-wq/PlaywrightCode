@@ -7,25 +7,8 @@ import { readJson } from '../reusableFunctions/readJson.ts';
 
 
 
-// test("Login as game dev - positive flow", async ({page}) => {
-//     await page.goto('https://ptweb.lysto.io/', { waitUntil: 'networkidle' });
-//     await expect(page).toHaveTitle("Lysto Playtest");
-
-//     const pageObjectManager = new PageObjectManager(page);
-//     const loginPage = pageObjectManager.getLoginPage();
-//     await loginPage.clickGameDevLink();
-//     await test.step("Enter emailId and click Login button", async () => {
-//         await loginPage.useTestLogin("kiran@emerson.com");
-//     });
-//     await page.context().storageState({path: path.resolve(__dirname, '../cookies/storageGameDevLogin.json')});
-// }); 
-
 singleSessionData.forEach((data, i) => {
     test(`Create a single session playtest test case ${i + 1}`, async ({ page }) => {
-        // const context = await browser.newContext({storageState: path.resolve(__dirname, '../cookies/storageGameDevLogin.json')});
-        // const page = await context.newPage();
-
-        // await page.goto('https://ptweb.lysto.io/dashboard', { waitUntil: 'networkidle' });
 
         await page.goto('https://studio.lysto.io', { waitUntil: 'networkidle' });
         await expect(page).toHaveTitle("Lysto Playtest");
@@ -55,7 +38,7 @@ singleSessionData.forEach((data, i) => {
         const playtestSetupPage = pageObjectManager.getPlaytestSetupPage();
 
         await playtestSetupPage.fillPlaytestSetupDetails(data.surveyNeeded, data.voiceRecordingNeeded);
-        
+
 
         const playersPage = pageObjectManager.getPlayersPage();
         // await page.pause();
@@ -72,11 +55,9 @@ singleSessionData.forEach((data, i) => {
         let creditsexpected: number;
         if (data.isByop) {
             creditsexpected = await getCredits("byop", "none", numberOfPlayers, 1, data.voiceRecordingNeeded);
-            creditsexpected = Math.round(creditsexpected * 100) / 100;
         }
         else {
             creditsexpected = await getCredits("playtest", "standard", numberOfPlayers, 1, data.voiceRecordingNeeded);
-            creditsexpected = Math.round(creditsexpected * 100) / 100;
         }
 
         expect(Number(creditsTotal)).toEqual(creditsexpected);
