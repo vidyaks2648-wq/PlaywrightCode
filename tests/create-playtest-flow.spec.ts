@@ -2,39 +2,22 @@ import { test, expect } from '@playwright/test';
 import { PageObjectManager } from '../pageobjects/PageObjectManager.ts';
 import singleSessionData from '../test-data/singleSessionPlaytestData.json';
 import playtestData from '../test-data/data.json';
-import  {getCredits } from '../reusableFunctions/CreditsConfig.js';
+import { getCredits } from '../reusableFunctions/CreditsConfig.js';
 import { readJson } from '../reusableFunctions/readJson.ts';
 
 
 
-// test("Login as game dev - positive flow", async ({page}) => {
-//     await page.goto('https://ptweb.lysto.io/', { waitUntil: 'networkidle' });
-//     await expect(page).toHaveTitle("Lysto Playtest");
+singleSessionData.forEach((data, i) => {
+    test(`Create a single session playtest test case ${i + 1}`, async ({ page }) => {
 
-//     const pageObjectManager = new PageObjectManager(page);
-//     const loginPage = pageObjectManager.getLoginPage();
-//     await loginPage.clickGameDevLink();
-//     await test.step("Enter emailId and click Login button", async () => {
-//         await loginPage.useTestLogin("kiran@emerson.com");
-//     });
-//     await page.context().storageState({path: path.resolve(__dirname, '../cookies/storageGameDevLogin.json')});
-// }); 
-
-singleSessionData.forEach((data) => {
-    test(`Create a single session playtest for ${data.device} device with ${data.orientation} orientation`, async ({ page }) => {
-        // const context = await browser.newContext({storageState: path.resolve(__dirname, '../cookies/storageGameDevLogin.json')});
-        // const page = await context.newPage();
-
-        // await page.goto('https://ptweb.lysto.io/dashboard', { waitUntil: 'networkidle' });
-
-        await page.goto('https://ptweb.lysto.io', { waitUntil: 'networkidle' });
+        await page.goto('https://studio.lysto.io', { waitUntil: 'networkidle' });
         await expect(page).toHaveTitle("Lysto Playtest");
 
         const pageObjectManager = new PageObjectManager(page);
         const loginPage = pageObjectManager.getLoginPage();
         await loginPage.clickGameDevLink();
         await test.step("Enter emailId and click Login button", async () => {
-            await loginPage.useTestLogin("kiran@emerson.com");
+            await loginPage.useTestLogin("akshay@clips.ai");
         });
 
         const dashboardPage = pageObjectManager.getDashboardPage();
@@ -53,7 +36,9 @@ singleSessionData.forEach((data) => {
         await projectDetailsPage.fillProjectDetails(data.device, data.orientation, data.gameLink);
 
         const playtestSetupPage = pageObjectManager.getPlaytestSetupPage();
+
         await playtestSetupPage.fillPlaytestSetupDetails(data.surveyNeeded, data.voiceRecordingNeeded);
+
 
         const playersPage = pageObjectManager.getPlayersPage();
         // await page.pause();
@@ -62,22 +47,28 @@ singleSessionData.forEach((data) => {
         const maxAge = 45;
         const region = "Laos";
         const genres = ["Action", "Action-Adventure", "Adventure"];
-        await playersPage.fillPlayersDetails(numberOfPlayers, minAge, maxAge, region, genres);
+        await playersPage.fillPlayersDetails(numberOfPlayers, minAge, maxAge, region, genres, data.isByop, data.isHeadphonesOptional);
 
         //verify the credits total
         await playersPage.creditsTotal.waitFor({ state: 'visible' });
         const creditsTotal = await playersPage.creditsTotal.textContent();
-        const creditsexpected :number = await getCredits("playtest", "standard", numberOfPlayers, 1, data.voiceRecordingNeeded);
+        let creditsexpected: number;
+        if (data.isByop) {
+            creditsexpected = await getCredits("byop", "none", numberOfPlayers, 1, data.voiceRecordingNeeded);
+        }
+        else {
+            creditsexpected = await getCredits("playtest", "standard", numberOfPlayers, 1, data.voiceRecordingNeeded);
+        }
 
         expect(Number(creditsTotal)).toEqual(creditsexpected);
 
         const surveyPage = pageObjectManager.getSurveyPage();
-        if(data.surveyNeeded){
+        if (data.surveyNeeded) {
             await playersPage.clickNextButton();
             await surveyPage.fillSurveyForm("https://docs.google.com/spreadsheets/d/1p18aKo8xIIDkMyj3CwptFobQRq3dhPbAOK1e4gpJj58/edit?usp=sharing");
             await surveyPage.clickFinishButton();
         }
-        else{
+        else {
             await playersPage.clickFinishButton();
         }
 
@@ -105,8 +96,6 @@ singleSessionData.forEach((data) => {
 
         await requestListPage.clickonPlaytestCard();
         await page.waitForTimeout(3000);
-
-        await page.pause();
 
     });
 });

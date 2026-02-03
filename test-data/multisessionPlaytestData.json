@@ -1,0 +1,14 @@
+[
+    {
+        "device": "Mobile",
+        "orientation": "Portrait",
+        "gameLink": [
+            "https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf&pcampaignid=web_share",
+            "https://apps.apple.com/us/app/subway-surfers/id512939461"
+        ],
+        "surveyNeeded": false,
+        "voiceRecordingNeeded": true,
+        "isByop": false,
+        "isHeadphonesOptional": false
+    }
+]

@@ -109,6 +109,8 @@ export class ProjectDetailsPage {
                 throw new Error(`Invalid playtesting device: ${playtestingDevice}`);
         }
 
+
+
         // This method is used to upload the game icon
         // await this.uploadGameIcon("candyCrush.png");
 
@@ -138,6 +140,57 @@ export class ProjectDetailsPage {
         await this.nextButton.waitFor({ state: 'visible' });
         await this.nextButton.click();
 
+    }
+
+    async fillProjectDetailsForSurveyOnly(platforms: string[]): Promise<void> {
+        await this.projectNameTextField.fill(this.generateRandomPlayTestName());
+        await this.playtestObjectiveTextArea.fill("Test the game");
+        for (const platform of platforms) {
+            switch (platform) {
+                case "Android":
+                    await this.androidButton.click();
+                    break;
+                case "iOS":
+                    await this.iosButton.click();
+                    break;
+                case "PC":
+                    await this.pcButton.click();
+                    break;
+            }
+            await this.gameNameTextField.fill(this.generateRandomGameName());
+            await this.uploadGameIcon("candyCrush.png");
+        }
+        await this.nextButton.waitFor({ state: 'visible' });
+        await this.nextButton.click();
+    }
+
+    async fillProjectDetailsForConceptTest(platforms: string[], docLink: string, orientation: string): Promise<void> {
+        await this.projectNameTextField.fill(this.generateRandomPlayTestName());
+        await this.playtestObjectiveTextArea.fill("Test the game");
+        for (const platform of platforms) {
+            switch (platform) {
+                case "Android":
+                    await this.androidButton.click();
+                    break;
+
+                case "iOS":
+                    await this.iosButton.click();
+                    break;
+                case "PC":
+                    await this.pcButton.click();
+                    break;
+            }
+            await this.androidLinkTextField.fill(docLink);
+            await this.gameNameTextField.fill(this.generateRandomGameName());
+            await this.uploadGameIcon("candyCrush.png");
+        }
+        if (orientation == "Portrait") {
+            await this.portraitButton.click();
+        } else if (orientation == "Landscape") {
+            await this.landscapeButton.click();
+        }
+        await this.nextButton.waitFor({ state: 'visible' });
+        await this.nextButton.click();
     }
 
     generateRandomGameName(prefix: string = "game"): string {
