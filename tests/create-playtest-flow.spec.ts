@@ -20,21 +20,21 @@ import { readJson } from '../reusableFunctions/readJson.ts';
 //     await page.context().storageState({path: path.resolve(__dirname, '../cookies/storageGameDevLogin.json')});
 // }); 
 
-singleSessionData.forEach((data) => {
-    test(`Create a single session playtest for ${data.device} device with ${data.orientation} orientation`, async ({ page }) => {
+singleSessionData.forEach((data, i) => {
+    test(`Create a single session playtest test case ${i + 1}`, async ({ page }) => {
         // const context = await browser.newContext({storageState: path.resolve(__dirname, '../cookies/storageGameDevLogin.json')});
         // const page = await context.newPage();
 
         // await page.goto('https://ptweb.lysto.io/dashboard', { waitUntil: 'networkidle' });
 
-        await page.goto('https://ptweb.lysto.io', { waitUntil: 'networkidle' });
+        await page.goto('https://studio.lysto.io', { waitUntil: 'networkidle' });
         await expect(page).toHaveTitle("Lysto Playtest");
 
         const pageObjectManager = new PageObjectManager(page);
         const loginPage = pageObjectManager.getLoginPage();
         await loginPage.clickGameDevLink();
         await test.step("Enter emailId and click Login button", async () => {
-            await loginPage.useTestLogin("kiran@emerson.com");
+            await loginPage.useTestLogin("akshay@clips.ai");
         });
 
         const dashboardPage = pageObjectManager.getDashboardPage();
@@ -55,6 +55,7 @@ singleSessionData.forEach((data) => {
         const playtestSetupPage = pageObjectManager.getPlaytestSetupPage();
 
         await playtestSetupPage.fillPlaytestSetupDetails(data.surveyNeeded, data.voiceRecordingNeeded);
+        
 
         const playersPage = pageObjectManager.getPlayersPage();
         // await page.pause();
@@ -63,12 +64,20 @@ singleSessionData.forEach((data) => {
         const maxAge = 45;
         const region = "Laos";
         const genres = ["Action", "Action-Adventure", "Adventure"];
-        await playersPage.fillPlayersDetails(numberOfPlayers, minAge, maxAge, region, genres);
+        await playersPage.fillPlayersDetails(numberOfPlayers, minAge, maxAge, region, genres, data.isByop, data.isHeadphonesOptional);
 
         //verify the credits total
         await playersPage.creditsTotal.waitFor({ state: 'visible' });
         const creditsTotal = await playersPage.creditsTotal.textContent();
-        const creditsexpected: number = await getCredits("playtest", "standard", numberOfPlayers, 1, data.voiceRecordingNeeded);
+        let creditsexpected: number;
+        if (data.isByop) {
+            creditsexpected = await getCredits("byop", "none", numberOfPlayers, 1, data.voiceRecordingNeeded);
+            creditsexpected = Math.round(creditsexpected * 100) / 100;
+        }
+        else {
+            creditsexpected = await getCredits("playtest", "standard", numberOfPlayers, 1, data.voiceRecordingNeeded);
+            creditsexpected = Math.round(creditsexpected * 100) / 100;
+        }
 
         expect(Number(creditsTotal)).toEqual(creditsexpected);
 
@@ -106,8 +115,6 @@ singleSessionData.forEach((data) => {
 
         await requestListPage.clickonPlaytestCard();
         await page.waitForTimeout(3000);
-
-        await page.pause();
 
     });
 });

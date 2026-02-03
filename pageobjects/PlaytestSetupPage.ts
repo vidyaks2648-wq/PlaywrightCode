@@ -16,12 +16,12 @@ export class PlaytestSetupPage {
     constructor(page: Page) {
         this.page = page;
         this.gameplayDurationDropdown = this.page.locator("//span[text()='15 mins']");
-        this.dropdownListbox = this.page.locator('(//select[@class="sr-only"])[1]');
-        this.dropdownListbox2 = this.page.locator('(//select[@class="sr-only"])[2]');
+        this.dropdownListbox = this.page.locator('//select[@class="sr-only"]').nth(0);
+        this.dropdownListbox2 = this.page.locator('//select[@class="sr-only"]').nth(1);
         this.customDateRadioButton = this.page.locator("(//div[@role='radio'])[2]");
         this.playtestingInstructionTextArea = this.page.getByTestId("textarea-field-textarea");
         this.surveyNoRadioButton = this.page.locator("(//div[@role='radio'])[4]");
-        this.enableVoiceRecordingToggle = this.page.locator("button[role='switch']");
+        this.enableVoiceRecordingToggle = this.page.getByRole('switch');
         this.numberOfSessionDropdown = this.page.locator("input[type='range']");
         this.breakDurationDropdown = this.page.locator("//span[text()='Select Duration']");
         this.nextButton = this.page.getByRole('button', { name: 'Next' });
@@ -45,9 +45,9 @@ export class PlaytestSetupPage {
             await this.surveyNoRadioButton.click();
         }
         if (!voiceRecordingNeeded) {
-            await this.enableVoiceRecordingToggle.click({ force: true });
+            await this.enableVoiceRecordingToggle.waitFor({ state: 'visible' });
+            await this.enableVoiceRecordingToggle.click();
         }
-
         await this.playtestingInstructionTextArea.fill("Test the game");
 
         await this.nextButton.click();
@@ -97,6 +97,8 @@ export class PlaytestSetupPage {
 
         let duration = ["5", "10", "15", "20", "30", "45", "60"];
         let randomDuration = duration[Math.floor(Math.random() * duration.length)];
+        console.log("randomDuration", randomDuration);
+        console.log(typeof randomDuration);
         await this.dropdownListbox.selectOption({ value: randomDuration });
 
         return randomDuration;

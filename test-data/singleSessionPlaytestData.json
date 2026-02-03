@@ -7,6 +7,8 @@
       "https://apps.apple.com/us/app/subway-surfers/id512939461"
     ],
     "surveyNeeded": false,
-    "voiceRecordingNeeded": true
+    "voiceRecordingNeeded": false,
+    "isByop": false,
+    "isHeadphonesOptional": false
   }
 ]
