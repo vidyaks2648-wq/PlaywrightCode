@@ -12,57 +12,6 @@ const isHeadless = false;
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 /**
- * Environment Configuration:
- * Set the ENVIRONMENT variable to specify which environment to use:
- * - TEST: https://ptweb.lysto.io/ (default)
- * - STG: https://studio.lysto.io/
- * - PROD: Production URL
- * - DEV: Development URL
- * 
- * Usage (case-insensitive - both work):
- *   npx playwright test                    # Uses TEST (default)
- *   ENVIRONMENT=STG npx playwright test    # Uses STG (uppercase - recommended)
- *   environment=stg npx playwright test    # Uses STG (lowercase - also works)
- *   ENVIRONMENT=TEST npx playwright test    # Uses TEST
- */
-
-// Environment URLs configuration
-export const environmentConfig = {
-  STG: {
-    baseUrl: 'https://studio.lysto.io',
-  },
-  TEST: {
-    baseUrl: 'https://ptweb.lysto.io/',
-  },
-  PROD: {
-    baseUrl: 'https://studio.lysto.io',
-  },
-  DEV: {
-    baseUrl: 'http://localhost:3000',
-  },
-} as const;
-
-export type Environment = keyof typeof environmentConfig;
-
-/**
- * Get the base URL for the specified environment
- * @param env - Environment name (STG, TEST, PROD, DEV)
- * @returns Base URL string
- */
-export function getBaseUrl(env?: Environment): string {
-  // Default to TEST if no environment is specified
-  const environment = (env || process.env.ENVIRONMENT || 'TEST').toUpperCase() as Environment;
-
-  if (environment in environmentConfig) {
-    return environmentConfig[environment].baseUrl;
-  }
-
-  // Fallback to TEST if invalid environment is provided
-  console.warn(`Invalid environment "${environment}", defaulting to TEST`);
-  return environmentConfig.TEST.baseUrl;
-}
-
-/**
  * @see https://playwright.dev/docs/test-configuration
  */
 export default defineConfig({
