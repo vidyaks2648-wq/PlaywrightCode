@@ -25,14 +25,14 @@ export async function getCredits(playtestType: string, targetingType: string, no
     } else if (playtestType === "byop" && targetingType === "none" && numberOfSessions > 1 && playtest_with_audio_needed === false) {
         return Math.round(noOfPlaytesters * 0.10 * numberOfSessions * noOfPlaytesters + 5.00 * 100) / 100;
     } else if (playtestType === "byop_survey") {
-        return Math.round(noOfPlaytesters * 0.10 * 100) / 100;
-    } else if (playtestType === "byop_concept_test") {
-        return Math.round(noOfPlaytesters * 0.20 * 100) / 100;
-    } else if (playtestType === "byop_survey") {
         return Math.round(noOfPlaytesters * 0.05 * 100) / 100;
     } else if (playtestType === "byop_concept_test") {
+        return Math.round(noOfPlaytesters * 0.20 * 100) / 100;
+    } else if (playtestType === "byop_concept_test") {
         return Math.round(noOfPlaytesters * 0.10 * 100) / 100;
-    } else if (playtestType === "survey") {
+    } else if (playtestType === "survey" && targetingType === "standard") {
+        return Math.round(noOfPlaytesters * 0.10 * 100) / 100;
+    } else if (playtestType === "survey" && targetingType === "advanced") {
         return Math.round(noOfPlaytesters * 0.15 * 100) / 100;
     }
     return 0;
