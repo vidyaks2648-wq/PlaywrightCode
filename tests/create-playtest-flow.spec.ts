@@ -4,13 +4,18 @@ import singleSessionData from '../test-data/singleSessionPlaytestData.json';
 import playtestData from '../test-data/data.json';
 import { getCredits } from '../reusableFunctions/CreditsConfig.js';
 import { readJson } from '../reusableFunctions/readJson.ts';
+import { getBaseUrl, type Environment } from '../config/environment.config.ts';
 
 
 
 singleSessionData.forEach((data, i) => {
     test(`Create a single session playtest test case ${i + 1}`, async ({ page }) => {
+        // Get environment from process.env or default to TEST
+        const envVar = process.env.ENVIRONMENT || process.env.environment || process.env.Environment || 'TEST';
+        const environment = envVar.toUpperCase() as Environment;
+        const baseUrl = getBaseUrl(environment);
 
-        await page.goto('https://studio.lysto.io', { waitUntil: 'networkidle' });
+        await page.goto(baseUrl, { waitUntil: 'networkidle' });
         await expect(page).toHaveTitle("Lysto Playtest");
 
         const pageObjectManager = new PageObjectManager(page);
