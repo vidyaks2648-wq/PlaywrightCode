@@ -28,7 +28,7 @@ export class ConceptPlaytestSetupPage {
 
         for (let i = 0; i < numberOfTasks; i++) {
             await this.addTaskButton.click();
-            if (i == 1) {
+            if (i == 0) {
                 await this.addTaskButton.click();
                 await this.taskNameTextField.nth(i).fill("Tes");
                 await this.taskErrorText.waitFor({ state: 'visible' });
@@ -38,6 +38,8 @@ export class ConceptPlaytestSetupPage {
                 await this.deleteTaskButon.nth(i).click();
             }
         }
+    }
+    async clickNextButton(): Promise<void> {
         await this.nextButton.click();
     }
 }

@@ -21,7 +21,10 @@ export class PlayersPage {
     readonly nextButton: Locator;
     readonly byopsectionButton: Locator;
     readonly headphoneOptionalToggle: Locator;
-
+    readonly discardButton: Locator;
+    readonly discardConfirmationButton: Locator;
+    readonly saveDraftButtonForm: Locator;
+    readonly saveDraftButtonPopup: Locator;
     constructor(page: Page) {
         this.page = page;
         this.noOfPlayersTextField = page.getByLabel('No. of Playtesters');
@@ -42,6 +45,10 @@ export class PlayersPage {
         this.creditTotalPopup = page.locator("(//p[text()='Total Credits'])[2]/following::div/p");
         this.byopsectionButton = page.locator("//div[text()='Bring Your Own Players']");
         this.headphoneOptionalToggle = page.locator("button[role='switch']").nth(0);
+        this.discardButton = page.locator('//i[text()="close"]');
+        this.discardConfirmationButton = page.locator("//button[text()='Discard and Leave']");
+        this.saveDraftButtonForm = page.locator('//button[text()="Save Draft"]').nth(0);
+        this.saveDraftButtonPopup = page.locator('//button[text()="Save Draft"]').nth(1);
     }
 
     async fillPlayersDetails(noOfPlayers: number, minAge: number, maxAge: number, region: string, genres: string[], isByop?: boolean, isHeadphonesOptional?: boolean) {
@@ -339,5 +346,25 @@ export class PlayersPage {
     async clickNextButton(): Promise<void> {
         await this.nextButton.waitFor({ state: 'visible', timeout: 10000 });
         await this.nextButton.click({ force: true });
+    }
+
+    async clickDiscardButton(): Promise<void> {
+        await this.discardButton.waitFor({ state: 'visible', timeout: 10000 });
+        await this.discardButton.click({ force: true });
+    }
+
+    async clickDiscardConfirmationButton(): Promise<void> {
+        await this.discardConfirmationButton.waitFor({ state: 'visible', timeout: 10000 });
+        await this.discardConfirmationButton.click({ force: true });
+    }
+
+    async clickSaveDraftButtonForm(): Promise<void> {
+        await this.saveDraftButtonForm.waitFor({ state: 'visible', timeout: 10000 });
+        await this.saveDraftButtonForm.click({ force: true });
+    }
+
+    async clickSaveDraftButtonPopup(): Promise<void> {
+        await this.saveDraftButtonPopup.waitFor({ state: 'visible', timeout: 10000 });
+        await this.saveDraftButtonPopup.click({ force: true });
     }
 }

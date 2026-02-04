@@ -33,7 +33,6 @@ export class RequestListPage {
         await this.page.keyboard.press('Enter');
         await this.page.waitForTimeout(5000);
         this.playtestCard = this.page.locator(`//span[text()='${this.playtestData.playtestName}']`);
-        await this.playtestCard.waitFor({ state: 'visible' });
         const isVisible = await this.playtestCard.isVisible();
         return isVisible;
     }
