@@ -31,6 +31,9 @@ export class PlaytestSetupPage {
    * Fills playtest setup details with random duration selection
    */
     async fillPlaytestSetupDetails(surveyNeeded: boolean, voiceRecordingNeeded: boolean, numberOfSessions?: number, is_Multisession?: boolean): Promise<void> {
+        // // Randomly select a gameplay duration
+        // await this.selectRandomGameplayDuration();
+
         if (numberOfSessions && numberOfSessions > 1) {
             await this.numberOfSessionDropdown.fill(numberOfSessions.toString());
         }
@@ -38,8 +41,7 @@ export class PlaytestSetupPage {
             await this.selectRandomBreakDuration();
         }
 
-        // Randomly select a gameplay duration
-        await this.selectRandomGameplayDuration();
+
         // await this.customDateRadioButton.click();
         if (!surveyNeeded) {
             await this.surveyNoRadioButton.click();
@@ -48,6 +50,7 @@ export class PlaytestSetupPage {
             await this.enableVoiceRecordingToggle.waitFor({ state: 'visible' });
             await this.enableVoiceRecordingToggle.click();
         }
+        await this.playtestingInstructionTextArea.waitFor({ state: 'visible' });
         await this.playtestingInstructionTextArea.fill("Test the game");
 
         await this.nextButton.click();
@@ -60,7 +63,8 @@ export class PlaytestSetupPage {
      */
     async selectGameplayDuration(duration: string): Promise<void> {
         // Click the combobox to open the dropdown
-        await this.gameplayDurationDropdown.click();
+        await this.gameplayDurationDropdown.waitFor({ state: 'visible', timeout: 10000 });
+        await this.gameplayDurationDropdown.click({ force: true });
 
         // Wait for the dropdown to appear and select the option by text
         await this.dropdownListbox.waitFor({ state: 'visible' });
@@ -95,11 +99,12 @@ export class PlaytestSetupPage {
 
         // await selectedOption.click();
 
-        let duration = ["5", "10", "15", "20", "30", "45", "60"];
+        let duration = ["5 mins", "10 mins", "15 mins", "20 mins", "30 mins", "45 mins", "60 mins"];
         let randomDuration = duration[Math.floor(Math.random() * duration.length)];
         console.log("randomDuration", randomDuration);
         console.log(typeof randomDuration);
-        await this.dropdownListbox.selectOption({ value: randomDuration });
+        await this.page.getByText(randomDuration).first().waitFor({ state: 'visible' });
+        await this.page.getByText(randomDuration).first().click();
 
         return randomDuration;
     }
@@ -107,9 +112,10 @@ export class PlaytestSetupPage {
     async selectRandomBreakDuration(): Promise<string> {
         await this.breakDurationDropdown.click();
         await this.dropdownListbox2.waitFor({ state: 'visible' });
-        let breakDuration = ["15", "30", "45", "60", "90", "120", "180", "240", "300", "360"];
+        let breakDuration = ["15 mins", "30 mins", "45 mins", "60 mins (1 hour)", "90 mins (1.5 hours)", "120 mins (2 hours)", "180 mins (3 hours)", "240 mins (4 hours)", "300 mins (5 hours)", "360 mins (6 hours)"];
         let randomBreakDuration = breakDuration[Math.floor(Math.random() * breakDuration.length)];
-        await this.dropdownListbox2.getByText(randomBreakDuration, { exact: true }).click();
+        await this.page.getByText(randomBreakDuration).first().waitFor({ state: 'visible' });
+        await this.page.getByText(randomBreakDuration).first().click();
         return randomBreakDuration;
     }
 

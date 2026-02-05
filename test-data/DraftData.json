@@ -1,0 +1,74 @@
+[
+    {
+        "playtest_type": "single_session",
+        "device": "Mobile",
+        "orientation": "Portrait",
+        "gameLink": [
+            "https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf&pcampaignid=web_share",
+            "https://apps.apple.com/us/app/subway-surfers/id512939461"
+        ],
+        "surveyNeeded": true,
+        "voiceRecordingNeeded": true,
+        "isByop": false,
+        "isHeadphonesOptional": false,
+        "targetingType": "standard",
+        "numberOfPlayers": 3,
+        "minAge": 25,
+        "maxAge": 45,
+        "region": "Laos",
+        "genres": [
+            "Action",
+            "Action-Adventure",
+            "Adventure"
+        ],
+        "numberOfSessions": 1
+    },
+    {
+        "playtest_type": "multi_session",
+        "device": "Mobile",
+        "orientation": "Portrait",
+        "gameLink": [
+            "https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf&pcampaignid=web_share",
+            "https://apps.apple.com/us/app/subway-surfers/id512939461"
+        ],
+        "surveyNeeded": true,
+        "voiceRecordingNeeded": true,
+        "isByop": false,
+        "isHeadphonesOptional": false,
+        "targetingType": "standard",
+        "numberOfPlayers": 3,
+        "minAge": 25,
+        "maxAge": 45,
+        "region": "Laos",
+        "genres": [
+            "Action",
+            "Action-Adventure",
+            "Adventure"
+        ],
+        "numberOfSessions": 3
+    },
+    {
+        "playtest_type": "longitudinal",
+        "device": "Mobile",
+        "orientation": "Portrait",
+        "gameLink": [
+            "https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf&pcampaignid=web_share",
+            "https://apps.apple.com/us/app/subway-surfers/id512939461"
+        ],
+        "surveyNeeded": true,
+        "voiceRecordingNeeded": true,
+        "isByop": false,
+        "isHeadphonesOptional": false,
+        "targetingType": "standard",
+        "numberOfPlayers": 3,
+        "minAge": 25,
+        "maxAge": 45,
+        "region": "Laos",
+        "genres": [
+            "Action",
+            "Action-Adventure",
+            "Adventure"
+        ],
+        "numberOfSessions": 3
+    }
+]

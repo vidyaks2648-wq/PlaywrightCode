@@ -104,38 +104,13 @@ export class ProjectDetailsPage {
                 break;
             case "PC":
                 await this.pcButton.click();
+                await this.pcLinkTextField.fill(gameLink[0]);
+                await this.gameNameTextField.fill(this.generateRandomGameName());
+                await this.uploadGameIcon("candyCrush.png");
                 break;
             default:
                 throw new Error(`Invalid playtesting device: ${playtestingDevice}`);
         }
-
-
-
-        // This method is used to upload the game icon
-        // await this.uploadGameIcon("candyCrush.png");
-
-
-        // await this.linkTextField.fill(gameLink);
-        //var gameName = await this.gameNameTextField.getAttribute("value");
-        // if(playtestingDevice == "Android" && orientation == "Portrait" && gameName == "Subway Surfers"){
-        //     await this.nextButton.waitFor({ state: 'visible' });
-        //     await this.nextButton.click({delay: 5000});
-        // }else if(playtestingDevice == "iOS" && orientation == "Portrait" && gameName == "Subway Surfers"){
-        //     await this.nextButton.waitFor({ state: 'visible' });
-        //     await this.nextButton.click({delay: 5000});
-        // }
-        // else if(playtestingDevice == "Android" && orientation == "Landscape" && gameName == "Vector"){
-        //     await this.nextButton.waitFor({ state: 'visible' });
-        //     await this.nextButton.click({delay: 5000});
-        // }
-        // else if(playtestingDevice == "iOS" && orientation == "Landscape" && gameName == "Hill Climb Racing"){
-        //     await this.nextButton.waitFor({ state: 'visible' });
-        //     await this.nextButton.click({delay: 5000});
-        // }
-        // else if(playtestingDevice == "PC" ){
-        //     await this.nextButton.waitFor({ state: 'visible' });
-        //     await this.nextButton.click({delay: 5000});
-        // }
 
         await this.nextButton.waitFor({ state: 'visible' });
         await this.nextButton.click();
@@ -143,12 +118,12 @@ export class ProjectDetailsPage {
     }
 
     async fillProjectDetailsForSurveyOnly(platforms: string[]): Promise<void> {
-        await this.projectNameTextField.fill(this.generateRandomPlayTestName());
+        await this.projectNameTextField.fill(this.generateRandomPlayTestName("SurveyOnly-AutomationPT"));
         await this.playtestObjectiveTextArea.fill("Test the game");
         for (const platform of platforms) {
             switch (platform) {
                 case "Android":
-                    await this.androidButton.click();
+                    await this.androidButton.waitFor({ state: 'visible' });
                     break;
                 case "iOS":
                     await this.iosButton.click();
@@ -165,12 +140,12 @@ export class ProjectDetailsPage {
     }
 
     async fillProjectDetailsForConceptTest(platforms: string[], docLink: string, orientation: string): Promise<void> {
-        await this.projectNameTextField.fill(this.generateRandomPlayTestName());
+        await this.projectNameTextField.fill(this.generateRandomPlayTestName("ConceptTest-AutomationPT"));
         await this.playtestObjectiveTextArea.fill("Test the game");
         for (const platform of platforms) {
             switch (platform) {
                 case "Android":
-                    await this.androidButton.click();
+                    await this.androidButton.waitFor({ state: 'visible' });
                     break;
 
                 case "iOS":
